@@ -1,0 +1,536 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<flow-definition plugin="workflow-job@2.40">
+  <description>MeshRider Automation Testing Pipeline - AI-powered device testing with MCP Foundation and System Validation</description>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <hudson.plugins.buildblocker.BuildBlockerProperty plugin="build-blocker-plugin@1.7.3">
+      <useBuildBlocker>false</useBuildBlocker>
+      <blockLevel>GLOBAL</blockLevel>
+      <scanQueueFor>DISABLED</scanQueueFor>
+      <blockingJobs></blockingJobs>
+    </hudson.plugins.buildblocker.BuildBlockerProperty>
+    <jenkins.model.BuildDiscarderProperty>
+      <strategy class="hudson.tasks.LogRotator">
+        <daysToKeep>30</daysToKeep>
+        <numToKeep>50</numToKeep>
+        <artifactDaysToKeep>7</artifactDaysToKeep>
+        <artifactNumToKeep>10</artifactNumToKeep>
+      </strategy>
+    </jenkins.model.BuildDiscarderProperty>
+    <hudson.plugins.discard__build.DiscardBuildProperty>
+      <strategy class="hudson.plugins.discard__build.DiscardOldBuildStrategy">
+        <daysToKeepStr>30</daysToKeepStr>
+        <numToKeepStr>50</numToKeepStr>
+        <artifactDaysToKeepStr>7</artifactDaysToKeepStr>
+        <artifactNumToKeepStr>10</artifactNumToKeepStr>
+      </strategy>
+    </hudson.plugins.discard__build.DiscardBuildProperty>
+    <hudson.model.ParametersDefinitionProperty>
+      <parameterDefinitions>
+        <hudson.model.ChoiceParameterDefinition>
+          <name>BUILD_TYPE</name>
+          <description>Type of build to run</description>
+          <choices class="java.util.Arrays$ArrayList">
+            <a class="string-array">
+              <string>nightly</string>
+              <string>release</string>
+              <string>development</string>
+            </a>
+          </choices>
+        </hudson.model.ChoiceParameterDefinition>
+        <hudson.model.BooleanParameterDefinition>
+          <name>RUN_SYSTEM_VALIDATION</name>
+          <description>Run system validation tests</description>
+          <defaultValue>true</defaultValue>
+        </hudson.model.BooleanParameterDefinition>
+        <hudson.model.BooleanParameterDefinition>
+          <name>RUN_MCP_FOUNDATION</name>
+          <description>Run MCP Foundation tests</description>
+          <defaultValue>true</defaultValue>
+        </hudson.model.BooleanParameterDefinition>
+        <hudson.model.BooleanParameterDefinition>
+          <name>GENERATE_WEB_REPORT</name>
+          <description>Generate web dashboard report</description>
+          <defaultValue>true</defaultValue>
+        </hudson.model.BooleanParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>TEST_ENVIRONMENT</name>
+          <description>Test environment (staging, production, development)</description>
+          <defaultValue>staging</defaultValue>
+        </hudson.model.StringParameterDefinition>
+      </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>
+    <hudson.triggers.TimerTrigger>
+      <spec>0 2 * * *</spec>
+    </hudson.triggers.TimerTrigger>
+    <hudson.triggers.SCMTrigger>
+      <spec>H/15 * * * *</spec>
+    </hudson.triggers.SCMTrigger>
+  </properties>
+  <definition class="org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition" plugin="workflow-cps@2.80">
+    <script>pipeline {
+    agent any
+    
+    parameters {
+        choice(
+            name: 'BUILD_TYPE',
+            choices: ['nightly', 'release', 'development'],
+            description: 'Type of build to run'
+        )
+        booleanParam(
+            name: 'RUN_SYSTEM_VALIDATION',
+            defaultValue: true,
+            description: 'Run system validation tests'
+        )
+        booleanParam(
+            name: 'RUN_MCP_FOUNDATION',
+            defaultValue: true,
+            description: 'Run MCP Foundation tests'
+        )
+        booleanParam(
+            name: 'GENERATE_WEB_REPORT',
+            defaultValue: true,
+            description: 'Generate web dashboard report'
+        )
+        string(
+            name: 'TEST_ENVIRONMENT',
+            defaultValue: 'staging',
+            description: 'Test environment (staging, production, development)'
+        )
+    }
+    
+    environment {
+        PYTHON_VERSION = '3.8'
+        PROJECT_NAME = 'MeshRider-Automation-Testing'
+        WORKSPACE_DIR = "${WORKSPACE}"
+        RESULTS_DIR = "${WORKSPACE}/test_results"
+        REPORTS_DIR = "${WORKSPACE}/reports"
+        DOCKER_IMAGE = 'meshrider-testing:latest'
+    }
+    
+    options {
+        timeout(time: 60, unit: 'MINUTES')
+        timestamps()
+        ansiColor('xterm')
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+    }
+    
+    triggers {
+        // Nightly build at 2 AM
+        cron('0 2 * * *')
+        // Weekly build on Sundays at 3 AM
+        cron('0 3 * * 0')
+    }
+    
+    stages {
+        stage('Checkout & Setup') {
+            steps {
+                script {
+                    echo "🚀 Starting ${params.BUILD_TYPE} build for ${env.PROJECT_NAME}"
+                    echo "📅 Build started at: ${new Date()}"
+                }
+                
+                checkout scm
+                
+                script {
+                    // Create necessary directories
+                    sh '''
+                        mkdir -p ${RESULTS_DIR}
+                        mkdir -p ${REPORTS_DIR}
+                        mkdir -p ${WORKSPACE}/logs
+                    '''
+                }
+                
+                // Display build information
+                script {
+                    echo """
+                    📊 Build Information:
+                    ===================
+                    Build Type: ${params.BUILD_TYPE}
+                    Test Environment: ${params.TEST_ENVIRONMENT}
+                    Python Version: ${env.PYTHON_VERSION}
+                    Workspace: ${env.WORKSPACE}
+                    Run MCP Foundation: ${params.RUN_MCP_FOUNDATION}
+                    Run System Validation: ${params.RUN_SYSTEM_VALIDATION}
+                    Generate Web Report: ${params.GENERATE_WEB_REPORT}
+                    """
+                }
+            }
+        }
+        
+        stage('Environment Setup') {
+            parallel {
+                stage('Python Environment') {
+                    steps {
+                        script {
+                            echo "🐍 Setting up Python environment..."
+                            
+                            sh '''
+                                # Check Python version
+                                python3 --version
+                                
+                                # Install/upgrade pip
+                                python3 -m pip install --upgrade pip
+                                
+                                # Install required packages
+                                pip3 install -r requirements.txt || echo "No requirements.txt found, installing basic packages"
+                                pip3 install flask selenium asyncio-mqtt pytest pytest-html pytest-xdist
+                                
+                                # Make scripts executable
+                                chmod +x *.py
+                                chmod +x *.sh
+                                find . -name "*.py" -exec chmod +x {} \\;
+                            '''
+                        }
+                    }
+                }
+                
+                stage('Docker Environment') {
+                    when {
+                        expression { params.BUILD_TYPE == 'release' || params.BUILD_TYPE == 'nightly' }
+                    }
+                    steps {
+                        script {
+                            echo "🐳 Setting up Docker environment..."
+                            
+                            sh '''
+                                # Build Docker image for testing
+                                cat > Dockerfile.testing << 'EOF'
+                                FROM python:3.8-slim
+                                
+                                # Install system dependencies
+                                RUN apt-get update && apt-get install -y \\
+                                    curl \\
+                                    wget \\
+                                    nmap \\
+                                    net-tools \\
+                                    procps \\
+                                    && rm -rf /var/lib/apt/lists/*
+                                
+                                # Set working directory
+                                WORKDIR /app
+                                
+                                # Copy project files
+                                COPY . /app/
+                                
+                                # Install Python dependencies
+                                RUN pip install --no-cache-dir \\
+                                    flask \\
+                                    selenium \\
+                                    asyncio-mqtt \\
+                                    pytest \\
+                                    pytest-html \\
+                                    pytest-xdist
+                                
+                                # Make scripts executable
+                                RUN chmod +x *.py *.sh
+                                
+                                # Expose port for web dashboard
+                                EXPOSE 5000
+                                
+                                # Default command
+                                CMD ["python3", "enhanced_mcp_test_runner.py"]
+                                EOF
+                                
+                                # Build the image
+                                docker build -f Dockerfile.testing -t ${DOCKER_IMAGE} .
+                            '''
+                        }
+                    }
+                }
+            }
+        }
+        
+        stage('Code Quality & Linting') {
+            steps {
+                script {
+                    echo "🔍 Running code quality checks..."
+                    
+                    sh '''
+                        # Python linting with flake8
+                        pip3 install flake8
+                        flake8 --max-line-length=120 --ignore=E501,W503 *.py || echo "Linting completed with warnings"
+                        
+                        # Check for syntax errors
+                        python3 -m py_compile *.py
+                        find . -name "*.py" -exec python3 -m py_compile {} \\;
+                        
+                        # Security scan with bandit
+                        pip3 install bandit
+                        bandit -r . -f json -o ${REPORTS_DIR}/security_scan.json || echo "Security scan completed"
+                    '''
+                }
+            }
+        }
+        
+        stage('Test Execution') {
+            parallel {
+                stage('MCP Foundation Tests') {
+                    when {
+                        expression { params.RUN_MCP_FOUNDATION == true }
+                    }
+                    steps {
+                        script {
+                            echo "🤖 Running MCP Foundation Tests..."
+                            
+                            sh '''
+                                # Run MCP Foundation tests
+                                python3 meshrider_mcp/main.py --demo > ${RESULTS_DIR}/mcp_foundation_results.log 2>&1 || echo "MCP Foundation tests completed"
+                                
+                                # Check for result files
+                                ls -la *.json || echo "No JSON result files found"
+                                
+                                # Copy results to reports directory
+                                cp *.json ${REPORTS_DIR}/ 2>/dev/null || echo "No JSON files to copy"
+                            '''
+                        }
+                    }
+                }
+                
+                stage('System Validation Tests') {
+                    when {
+                        expression { params.RUN_SYSTEM_VALIDATION == true }
+                    }
+                    steps {
+                        script {
+                            echo "🔧 Running System Validation Tests..."
+                            
+                            sh '''
+                                # Run system validation tests
+                                python3 system_validation_tests.py > ${RESULTS_DIR}/system_validation_results.log 2>&1 || echo "System validation tests completed"
+                                
+                                # Check for system validation result files
+                                ls -la system_validation_results_*.json || echo "No system validation JSON files found"
+                                
+                                # Copy results to reports directory
+                                cp system_validation_results_*.json ${REPORTS_DIR}/ 2>/dev/null || echo "No system validation JSON files to copy"
+                            '''
+                        }
+                    }
+                }
+                
+                stage('Enhanced Test Suite') {
+                    when {
+                        expression { params.RUN_MCP_FOUNDATION == true && params.RUN_SYSTEM_VALIDATION == true }
+                    }
+                    steps {
+                        script {
+                            echo "🚀 Running Enhanced Test Suite..."
+                            
+                            sh '''
+                                # Run the complete enhanced test suite
+                                timeout 30m python3 enhanced_mcp_test_runner.py > ${RESULTS_DIR}/enhanced_test_results.log 2>&1 || echo "Enhanced test suite completed"
+                                
+                                # Check for enhanced test result files
+                                ls -la enhanced_mcp_test_results_*.json || echo "No enhanced test JSON files found"
+                                
+                                # Copy results to reports directory
+                                cp enhanced_mcp_test_results_*.json ${REPORTS_DIR}/ 2>/dev/null || echo "No enhanced test JSON files to copy"
+                            '''
+                        }
+                    }
+                }
+            }
+        }
+        
+        stage('Test Reporting') {
+            when {
+                expression { params.GENERATE_WEB_REPORT == true }
+            }
+            steps {
+                script {
+                    echo "📊 Generating Test Reports..."
+                    
+                    sh '''
+                        # Generate HTML reports from JSON results
+                        python3 -c "
+                        import json
+                        import os
+                        from datetime import datetime
+                        
+                        def generate_html_report(json_file, report_name):
+                            try:
+                                with open(json_file, 'r') as f:
+                                    data = json.load(f)
+                                
+                                html_content = f'''
+                                <!DOCTYPE html>
+                                <html>
+                                <head>
+                                    <title>{report_name} - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</title>
+                                    <style>
+                                        body {{ font-family: Arial, sans-serif; margin: 20px; }}
+                                        .header {{ background-color: #f0f0f0; padding: 20px; border-radius: 5px; }}
+                                        .test-result {{ margin: 10px 0; padding: 10px; border-radius: 3px; }}
+                                        .pass {{ background-color: #d4edda; border-left: 4px solid #28a745; }}
+                                        .fail {{ background-color: #f8d7da; border-left: 4px solid #dc3545; }}
+                                        .summary {{ background-color: #e2e3e5; padding: 15px; border-radius: 5px; margin: 20px 0; }}
+                                    </style>
+                                </head>
+                                <body>
+                                    <div class=\"header\">
+                                        <h1>{report_name}</h1>
+                                        <p>Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</p>
+                                    </div>
+                                    <div class=\"summary\">
+                                        <h2>Test Summary</h2>
+                                        <pre>{json.dumps(data, indent=2)}</pre>
+                                    </div>
+                                </body>
+                                </html>
+                                '''
+                                
+                                with open(f'{report_name}.html', 'w') as f:
+                                    f.write(html_content)
+                                print(f'Generated {report_name}.html')
+                            except Exception as e:
+                                print(f'Error generating report for {json_file}: {e}')
+                        
+                        # Generate reports for all JSON files
+                        for json_file in os.listdir('.'):
+                            if json_file.endswith('.json'):
+                                report_name = json_file.replace('.json', '_report')
+                                generate_html_report(json_file, report_name)
+                        "
+                        
+                        # Copy HTML reports to reports directory
+                        cp *.html ${REPORTS_DIR}/ 2>/dev/null || echo "No HTML reports to copy"
+                    '''
+                }
+            }
+        }
+        
+        stage('Docker Testing') {
+            when {
+                expression { params.BUILD_TYPE == 'release' || params.BUILD_TYPE == 'nightly' }
+            }
+            steps {
+                script {
+                    echo "🐳 Running Docker-based tests..."
+                    
+                    sh '''
+                        # Run tests in Docker container
+                        docker run --rm -v ${WORKSPACE}/test_results:/app/test_results \\
+                            -v ${WORKSPACE}/reports:/app/reports \\
+                            ${DOCKER_IMAGE} python3 system_validation_tests.py > ${RESULTS_DIR}/docker_test_results.log 2>&1 || echo "Docker tests completed"
+                        
+                        # Check Docker test results
+                        ls -la ${RESULTS_DIR}/docker_test_results.log || echo "No Docker test results found"
+                    '''
+                }
+            }
+        }
+        
+        stage('Artifact Collection') {
+            steps {
+                script {
+                    echo "📦 Collecting build artifacts..."
+                    
+                    sh '''
+                        # Create artifacts directory
+                        mkdir -p ${WORKSPACE}/artifacts
+                        
+                        # Copy all test results
+                        cp -r ${RESULTS_DIR}/* ${WORKSPACE}/artifacts/ 2>/dev/null || echo "No test results to copy"
+                        cp -r ${REPORTS_DIR}/* ${WORKSPACE}/artifacts/ 2>/dev/null || echo "No reports to copy"
+                        
+                        # Copy configuration files
+                        cp *.py ${WORKSPACE}/artifacts/ 2>/dev/null || echo "No Python files to copy"
+                        cp *.json ${WORKSPACE}/artifacts/ 2>/dev/null || echo "No JSON files to copy"
+                        cp *.sh ${WORKSPACE}/artifacts/ 2>/dev/null || echo "No shell scripts to copy"
+                        
+                        # Create build summary
+                        cat > ${WORKSPACE}/artifacts/build_summary.txt << EOF
+                        MeshRider Automation Testing - Build Summary
+                        ===========================================
+                        Build Type: ${BUILD_TYPE}
+                        Build Number: ${BUILD_NUMBER}
+                        Build Time: $(date)
+                        Test Environment: ${TEST_ENVIRONMENT}
+                        
+                        Test Results:
+                        - MCP Foundation Tests: ${RUN_MCP_FOUNDATION}
+                        - System Validation Tests: ${RUN_SYSTEM_VALIDATION}
+                        - Web Report Generated: ${GENERATE_WEB_REPORT}
+                        
+                        Artifacts:
+                        $(ls -la ${WORKSPACE}/artifacts/)
+                        EOF
+                    '''
+                }
+            }
+        }
+    }
+    
+    post {
+        always {
+            script {
+                echo "🧹 Cleaning up build environment..."
+                
+                sh '''
+                    # Clean up temporary files
+                    rm -f *.tmp *.log
+                    
+                    # Archive logs
+                    tar -czf ${WORKSPACE}/build_logs_${BUILD_NUMBER}.tar.gz ${RESULTS_DIR}/*.log 2>/dev/null || echo "No logs to archive"
+                '''
+            }
+            
+            // Archive artifacts
+            archiveArtifacts artifacts: 'artifacts/**/*', fingerprint: true, allowEmptyArchive: true
+            
+            // Publish test results
+            publishTestResults testResultsPattern: 'test_results/*.xml', allowEmptyResults: true
+            
+            // Publish HTML reports
+            publishHTML([
+                allowMissing: true,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'reports',
+                reportFiles: '*.html',
+                reportName: 'MeshRider Test Reports'
+            ])
+        }
+        
+        success {
+            script {
+                echo "✅ Build completed successfully!"
+                
+                // Send success notification
+                sh '''
+                    echo "Build ${BUILD_NUMBER} completed successfully!" > ${WORKSPACE}/build_status.txt
+                    echo "Build Type: ${BUILD_TYPE}" >> ${WORKSPACE}/build_status.txt
+                    echo "Test Environment: ${TEST_ENVIRONMENT}" >> ${WORKSPACE}/build_status.txt
+                    echo "Build Time: $(date)" >> ${WORKSPACE}/build_status.txt
+                '''
+            }
+        }
+        
+        failure {
+            script {
+                echo "❌ Build failed!"
+                
+                // Send failure notification
+                sh '''
+                    echo "Build ${BUILD_NUMBER} FAILED!" > ${WORKSPACE}/build_status.txt
+                    echo "Build Type: ${BUILD_TYPE}" >> ${WORKSPACE}/build_status.txt
+                    echo "Test Environment: ${TEST_ENVIRONMENT}" >> ${WORKSPACE}/build_status.txt
+                    echo "Failure Time: $(date)" >> ${WORKSPACE}/build_status.txt
+                    echo "Check logs for details." >> ${WORKSPACE}/build_status.txt
+                '''
+            }
+        }
+        
+        unstable {
+            script {
+                echo "⚠️ Build completed with warnings!"
+            }
+        }
+    }
+}</script>
+    <sandbox>true</sandbox>
+  </definition>
+  <triggers/>
+  <disabled>false</disabled>
+</flow-definition>

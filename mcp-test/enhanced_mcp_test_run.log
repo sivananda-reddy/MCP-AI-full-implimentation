@@ -1,0 +1,304 @@
+2025-09-04 11:30:32,286 - __main__ - INFO - 🚀 Starting Enhanced MeshRider MCP Foundation Test Suite
+2025-09-04 11:30:32,286 - __main__ - INFO - ======================================================================
+2025-09-04 11:30:32,286 - __main__ - INFO - Step 1: Running MCP Foundation Tests
+2025-09-04 11:30:32,286 - __main__ - INFO - 🚀 Running MeshRider MCP Foundation Tests
+2025-09-04 11:30:32,286 - __main__ - INFO - ==================================================
+2025-09-04 11:30:32,286 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: playwright (browser_automation)
+2025-09-04 11:30:32,286 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: puppeteer (browser_automation)
+2025-09-04 11:30:32,286 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: selenium (browser_automation)
+2025-09-04 11:30:32,286 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: ssh_meshrider_001 (ssh_client)
+2025-09-04 11:30:32,286 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: ssh_meshrider_002 (ssh_client)
+2025-09-04 11:30:32,286 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: rf_validation (hardware_control)
+2025-09-04 11:30:32,286 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: file_system (file_operations)
+2025-09-04 11:30:32,286 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: database (data_access)
+2025-09-04 11:30:32,286 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: api_client (http_client)
+2025-09-04 11:30:32,286 - meshrider_mcp.core.orchestrator - INFO - Initialized 4 AI providers: ['gpt4', 'gemini', 'claude', 'copilot']
+2025-09-04 11:30:32,286 - meshrider_mcp.core.orchestrator - INFO - MCP tool 'playwright' is available
+2025-09-04 11:30:32,286 - meshrider_mcp.core.orchestrator - INFO - MCP tool 'ssh_meshrider_001' is available
+2025-09-04 11:30:32,286 - meshrider_mcp.core.orchestrator - INFO - MCP tool 'rf_validation' is available
+2025-09-04 11:30:32,287 - meshrider_mcp.core.orchestrator - INFO - Configured 3 MCP tools
+2025-09-04 11:30:32,287 - meshrider_mcp.core.orchestrator - INFO - Starting complete MeshRider test suite
+2025-09-04 11:30:32,287 - meshrider_mcp.core.orchestrator - INFO - Starting AI-powered MeshRider device discovery
+2025-09-04 11:30:32,287 - meshrider_mcp.core.ai_models - INFO - GPT-4: Starting device discovery
+2025-09-04 11:30:32,387 - meshrider_mcp.core.ai_models - INFO - Gemini: Starting device discovery
+2025-09-04 11:30:32,487 - meshrider_mcp.core.ai_models - INFO - Claude: Starting device discovery
+2025-09-04 11:30:32,588 - meshrider_mcp.core.ai_models - INFO - Copilot: Starting device discovery
+2025-09-04 11:30:32,688 - meshrider_mcp.core.validation_engine - INFO - Validating device discovery results
+2025-09-04 11:30:32,689 - meshrider_mcp.core.validation_engine - INFO - Validated 2 devices from 4 AI models
+2025-09-04 11:30:32,689 - meshrider_mcp.core.orchestrator - INFO - Generating test scenarios for 2 devices
+2025-09-04 11:30:32,689 - meshrider_mcp.core.ai_models - INFO - GPT-4: Generating test scenarios for 2 devices
+2025-09-04 11:30:32,789 - meshrider_mcp.core.ai_models - INFO - Claude: Validating 4 scenarios
+2025-09-04 11:30:32,889 - meshrider_mcp.core.ai_models - INFO - Copilot: Improving 4 scenarios
+2025-09-04 11:30:32,990 - meshrider_mcp.core.orchestrator - INFO - Executing test suite with 4 scenarios
+2025-09-04 11:30:32,990 - meshrider_mcp.core.orchestrator - INFO - Executing scenario 1/4: WiFi Config - MeshRider-AP-001
+2025-09-04 11:30:32,990 - meshrider_mcp.core.ai_models - INFO - Gemini: Analyzing UI elements
+2025-09-04 11:30:33,091 - meshrider_mcp.core.test_runner - INFO - Executing UI test: WiFi Config - MeshRider-AP-001
+2025-09-04 11:30:33,091 - meshrider_mcp.core.test_runner - INFO - Executing UI step: navigate_to_wifi_settings
+2025-09-04 11:30:34,092 - meshrider_mcp.core.test_runner - INFO - Executing UI step: change_channel
+2025-09-04 11:30:34,593 - meshrider_mcp.core.test_runner - INFO - Executing UI step: apply_changes
+2025-09-04 11:30:34,593 - meshrider_mcp.core.test_runner - INFO - Executing hardware test: WiFi Config - MeshRider-AP-001
+2025-09-04 11:30:34,593 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'connect' with parameters: {}
+2025-09-04 11:30:34,594 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'execute' with parameters: {'cmd': 'iw dev wlan0 set channel 6'}
+2025-09-04 11:30:34,594 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'measure_signal' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:34,594 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'check_channel' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:34,594 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'verify_connectivity' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:34,594 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'analyze_throughput' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:34,594 - meshrider_mcp.core.validation_engine - INFO - Validating scenario with UI and hardware results
+2025-09-04 11:30:34,594 - meshrider_mcp.core.orchestrator - INFO - Executing scenario 2/4: Mesh Config - MeshRider-AP-001
+2025-09-04 11:30:34,594 - meshrider_mcp.core.ai_models - INFO - Gemini: Analyzing UI elements
+2025-09-04 11:30:34,694 - meshrider_mcp.core.test_runner - INFO - Executing UI test: Mesh Config - MeshRider-AP-001
+2025-09-04 11:30:34,695 - meshrider_mcp.core.test_runner - INFO - Executing UI step: navigate_to_mesh_settings
+2025-09-04 11:30:34,695 - meshrider_mcp.core.test_runner - INFO - Executing hardware test: Mesh Config - MeshRider-AP-001
+2025-09-04 11:30:34,695 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'connect' with parameters: {}
+2025-09-04 11:30:34,695 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'execute' with parameters: {'cmd': 'iw dev wlan0 set mesh_id MeshRider'}
+2025-09-04 11:30:34,695 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'measure_signal' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:34,695 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'check_channel' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:34,695 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'verify_connectivity' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:34,695 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'analyze_throughput' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:34,695 - meshrider_mcp.core.validation_engine - INFO - Validating scenario with UI and hardware results
+2025-09-04 11:30:34,695 - meshrider_mcp.core.orchestrator - INFO - Executing scenario 3/4: WiFi Config - MeshRider-STA-001
+2025-09-04 11:30:34,695 - meshrider_mcp.core.ai_models - INFO - Gemini: Analyzing UI elements
+2025-09-04 11:30:34,796 - meshrider_mcp.core.test_runner - INFO - Executing UI test: WiFi Config - MeshRider-STA-001
+2025-09-04 11:30:34,796 - meshrider_mcp.core.test_runner - INFO - Executing UI step: navigate_to_wifi_settings
+2025-09-04 11:30:35,797 - meshrider_mcp.core.test_runner - INFO - Executing UI step: change_channel
+2025-09-04 11:30:36,298 - meshrider_mcp.core.test_runner - INFO - Executing UI step: apply_changes
+2025-09-04 11:30:36,298 - meshrider_mcp.core.test_runner - INFO - Executing hardware test: WiFi Config - MeshRider-STA-001
+2025-09-04 11:30:36,298 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'connect' with parameters: {}
+2025-09-04 11:30:36,298 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'execute' with parameters: {'cmd': 'iw dev wlan0 set channel 6'}
+2025-09-04 11:30:36,298 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'measure_signal' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:36,298 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'check_channel' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:36,298 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'verify_connectivity' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:36,299 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'analyze_throughput' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:36,299 - meshrider_mcp.core.validation_engine - INFO - Validating scenario with UI and hardware results
+2025-09-04 11:30:36,299 - meshrider_mcp.core.orchestrator - INFO - Executing scenario 4/4: Mesh Config - MeshRider-STA-001
+2025-09-04 11:30:36,299 - meshrider_mcp.core.ai_models - INFO - Gemini: Analyzing UI elements
+2025-09-04 11:30:36,399 - meshrider_mcp.core.test_runner - INFO - Executing UI test: Mesh Config - MeshRider-STA-001
+2025-09-04 11:30:36,399 - meshrider_mcp.core.test_runner - INFO - Executing UI step: navigate_to_mesh_settings
+2025-09-04 11:30:36,400 - meshrider_mcp.core.test_runner - INFO - Executing hardware test: Mesh Config - MeshRider-STA-001
+2025-09-04 11:30:36,400 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'connect' with parameters: {}
+2025-09-04 11:30:36,400 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'execute' with parameters: {'cmd': 'iw dev wlan0 set mesh_id MeshRider'}
+2025-09-04 11:30:36,400 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'measure_signal' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:36,400 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'check_channel' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:36,400 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'verify_connectivity' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:36,400 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'analyze_throughput' with parameters: {'interface': 'wlan0'}
+2025-09-04 11:30:36,400 - meshrider_mcp.core.validation_engine - INFO - Validating scenario with UI and hardware results
+2025-09-04 11:30:36,400 - meshrider_mcp.core.ai_models - INFO - GPT-4: Generating insights
+2025-09-04 11:30:36,501 - meshrider_mcp.core.ai_models - INFO - Gemini: Generating insights
+2025-09-04 11:30:36,602 - meshrider_mcp.core.ai_models - INFO - Claude: Generating insights
+2025-09-04 11:30:36,703 - meshrider_mcp.core.ai_models - INFO - Copilot: Generating insights
+2025-09-04 11:30:36,803 - meshrider_mcp.core.validation_engine - INFO - Combining insights from multiple AI models
+2025-09-04 11:30:36,804 - meshrider_mcp.core.reporting - INFO - Generating AI-powered test report
+2025-09-04 11:30:36,804 - meshrider_mcp.core.orchestrator - INFO - Test suite completed successfully
+2025-09-04 11:30:36,804 - __main__ - INFO - ✅ MCP Foundation tests completed successfully!
+2025-09-04 11:30:36,804 - __main__ - INFO - Step 2: Running System Validation Tests
+2025-09-04 11:30:36,804 - __main__ - INFO - 🔧 Running System Validation Tests
+2025-09-04 11:30:36,804 - __main__ - INFO - ==================================================
+2025-09-04 11:30:36,805 - system_validation_tests - INFO - Starting system validation test suite
+2025-09-04 11:30:36,805 - system_validation_tests - INFO - Total tests to run: 11
+2025-09-04 11:30:36,805 - system_validation_tests - INFO - Running test 1/11: TEST_00001
+2025-09-04 11:30:36,805 - system_validation_tests - INFO - Running interface test: TEST_00001
+2025-09-04 11:30:36,813 - system_validation_tests - INFO - Test TEST_00001: FAIL
+2025-09-04 11:30:36,813 - system_validation_tests - INFO - Running test 2/11: TEST_00002
+2025-09-04 11:30:36,813 - system_validation_tests - INFO - Running interface test: TEST_00002
+2025-09-04 11:30:36,817 - system_validation_tests - INFO - Test TEST_00002: FAIL
+2025-09-04 11:30:36,817 - system_validation_tests - INFO - Running test 3/11: TEST_00003
+2025-09-04 11:30:36,817 - system_validation_tests - INFO - Running interface test: TEST_00003
+2025-09-04 11:30:36,820 - system_validation_tests - INFO - Test TEST_00003: FAIL
+2025-09-04 11:30:36,820 - system_validation_tests - INFO - Running test 4/11: TEST_00004
+2025-09-04 11:30:36,820 - system_validation_tests - INFO - Running process test: TEST_00004
+2025-09-04 11:30:36,822 - system_validation_tests - INFO - Test TEST_00004: FAIL
+2025-09-04 11:30:36,822 - system_validation_tests - INFO - Running test 5/11: TEST_00005
+2025-09-04 11:30:36,822 - system_validation_tests - INFO - Running program test: TEST_00005
+2025-09-04 11:30:36,825 - system_validation_tests - INFO - Test TEST_00005: PASS
+2025-09-04 11:30:36,826 - system_validation_tests - INFO - Running test 6/11: TEST_00006
+2025-09-04 11:30:36,826 - system_validation_tests - INFO - Running program test: TEST_00006
+2025-09-04 11:30:36,829 - system_validation_tests - INFO - Test TEST_00006: PASS
+2025-09-04 11:30:36,829 - system_validation_tests - INFO - Running test 7/11: TEST_00007
+2025-09-04 11:30:36,829 - system_validation_tests - INFO - Running program test: TEST_00007
+2025-09-04 11:30:36,833 - system_validation_tests - INFO - Test TEST_00007: FAIL
+2025-09-04 11:30:36,833 - system_validation_tests - INFO - Running test 8/11: TEST_00008
+2025-09-04 11:30:36,833 - system_validation_tests - INFO - Running program test: TEST_00008
+2025-09-04 11:30:36,839 - system_validation_tests - INFO - Test TEST_00008: FAIL
+2025-09-04 11:30:36,839 - system_validation_tests - INFO - Running test 9/11: TEST_00009
+2025-09-04 11:30:36,840 - system_validation_tests - INFO - Running program test: TEST_00009
+2025-09-04 11:30:36,845 - system_validation_tests - INFO - Test TEST_00009: FAIL
+2025-09-04 11:30:36,845 - system_validation_tests - INFO - Running test 10/11: TEST_00010
+2025-09-04 11:30:36,845 - system_validation_tests - INFO - Running resource test: TEST_00010
+2025-09-04 11:30:36,849 - system_validation_tests - INFO - Test TEST_00010: PASS
+2025-09-04 11:30:36,849 - system_validation_tests - INFO - Running test 11/11: TEST_00011
+2025-09-04 11:30:36,849 - system_validation_tests - INFO - Running resource test: TEST_00011
+2025-09-04 11:30:36,856 - system_validation_tests - INFO - Test TEST_00011: PASS
+2025-09-04 11:30:36,856 - system_validation_tests - INFO - System validation test suite completed
+2025-09-04 11:30:36,856 - __main__ - INFO - ✅ System validation tests completed successfully!
+2025-09-04 11:30:36,856 - __main__ - INFO - Step 3: Combining Test Results
+2025-09-04 11:30:36,856 - __main__ - INFO - 📊 Combining test results...
+2025-09-04 11:30:36,856 - __main__ - INFO - Step 4: Saving Results
+2025-09-04 11:30:36,859 - __main__ - INFO - 💾 Combined results saved to: enhanced_mcp_test_results_20250904_113036.json
+2025-09-04 11:30:36,859 - __main__ - INFO - Step 5: Starting Web Dashboard
+2025-09-04 11:30:36,859 - __main__ - INFO - 🌐 Starting web dashboard server...
+2025-09-04 11:30:39,916 - __main__ - INFO - ✅ Web dashboard started successfully!
+2025-09-04 11:30:39,916 - __main__ - INFO - 📊 Dashboard URL: http://localhost:5000
+2025-09-04 11:30:39,916 - __main__ - INFO - Step 6: Opening Web Browser
+2025-09-04 11:30:39,916 - __main__ - INFO - 🌐 Opening web browser...
+2025-09-04 11:30:41,936 - __main__ - INFO - ✅ Web browser opened: http://localhost:5000
+2025-09-04 11:30:41,936 - __main__ - INFO - ✅ Enhanced test suite completed! Web UI is now available.
+2025-09-04 11:30:41,936 - __main__ - INFO - 📊 Dashboard URL: http://localhost:5000
+2025-09-04 11:30:41,936 - __main__ - INFO - 🔧 Press Ctrl+C to stop the web server
+2025-09-04 12:56:05,135 - __main__ - INFO - 
+🛑 Shutting down...
+2025-09-04 12:56:05,135 - __main__ - INFO - 🛑 Stopping web dashboard server...
+2025-09-04 12:56:05,135 - __main__ - INFO - ✅ Web dashboard server stopped
+2025-09-04 12:56:05,135 - __main__ - INFO - ✅ Shutdown complete
+2025-09-04 12:56:05,135 - __main__ - INFO - ✅ Enhanced test suite execution completed successfully!
+2025-09-04 12:57:02,502 - __main__ - INFO - 🚀 Starting Enhanced MeshRider MCP Foundation Test Suite
+2025-09-04 12:57:02,502 - __main__ - INFO - ======================================================================
+2025-09-04 12:57:02,502 - __main__ - INFO - Step 1: Running MCP Foundation Tests
+2025-09-04 12:57:02,502 - __main__ - INFO - 🚀 Running MeshRider MCP Foundation Tests
+2025-09-04 12:57:02,502 - __main__ - INFO - ==================================================
+2025-09-04 12:57:02,502 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: playwright (browser_automation)
+2025-09-04 12:57:02,502 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: puppeteer (browser_automation)
+2025-09-04 12:57:02,502 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: selenium (browser_automation)
+2025-09-04 12:57:02,502 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: ssh_meshrider_001 (ssh_client)
+2025-09-04 12:57:02,502 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: ssh_meshrider_002 (ssh_client)
+2025-09-04 12:57:02,502 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: rf_validation (hardware_control)
+2025-09-04 12:57:02,502 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: file_system (file_operations)
+2025-09-04 12:57:02,502 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: database (data_access)
+2025-09-04 12:57:02,502 - meshrider_mcp.core.mcp_tools - INFO - Registered MCP tool: api_client (http_client)
+2025-09-04 12:57:02,502 - meshrider_mcp.core.orchestrator - INFO - Initialized 4 AI providers: ['gpt4', 'gemini', 'claude', 'copilot']
+2025-09-04 12:57:02,502 - meshrider_mcp.core.orchestrator - INFO - MCP tool 'playwright' is available
+2025-09-04 12:57:02,502 - meshrider_mcp.core.orchestrator - INFO - MCP tool 'ssh_meshrider_001' is available
+2025-09-04 12:57:02,502 - meshrider_mcp.core.orchestrator - INFO - MCP tool 'rf_validation' is available
+2025-09-04 12:57:02,502 - meshrider_mcp.core.orchestrator - INFO - Configured 3 MCP tools
+2025-09-04 12:57:02,502 - meshrider_mcp.core.orchestrator - INFO - Starting complete MeshRider test suite
+2025-09-04 12:57:02,502 - meshrider_mcp.core.orchestrator - INFO - Starting AI-powered MeshRider device discovery
+2025-09-04 12:57:02,502 - meshrider_mcp.core.ai_models - INFO - GPT-4: Starting device discovery
+2025-09-04 12:57:02,602 - meshrider_mcp.core.ai_models - INFO - Gemini: Starting device discovery
+2025-09-04 12:57:02,703 - meshrider_mcp.core.ai_models - INFO - Claude: Starting device discovery
+2025-09-04 12:57:02,804 - meshrider_mcp.core.ai_models - INFO - Copilot: Starting device discovery
+2025-09-04 12:57:02,905 - meshrider_mcp.core.validation_engine - INFO - Validating device discovery results
+2025-09-04 12:57:02,905 - meshrider_mcp.core.validation_engine - INFO - Validated 2 devices from 4 AI models
+2025-09-04 12:57:02,905 - meshrider_mcp.core.orchestrator - INFO - Generating test scenarios for 2 devices
+2025-09-04 12:57:02,905 - meshrider_mcp.core.ai_models - INFO - GPT-4: Generating test scenarios for 2 devices
+2025-09-04 12:57:03,005 - meshrider_mcp.core.ai_models - INFO - Claude: Validating 4 scenarios
+2025-09-04 12:57:03,106 - meshrider_mcp.core.ai_models - INFO - Copilot: Improving 4 scenarios
+2025-09-04 12:57:03,206 - meshrider_mcp.core.orchestrator - INFO - Executing test suite with 4 scenarios
+2025-09-04 12:57:03,207 - meshrider_mcp.core.orchestrator - INFO - Executing scenario 1/4: WiFi Config - MeshRider-AP-001
+2025-09-04 12:57:03,207 - meshrider_mcp.core.ai_models - INFO - Gemini: Analyzing UI elements
+2025-09-04 12:57:03,307 - meshrider_mcp.core.test_runner - INFO - Executing UI test: WiFi Config - MeshRider-AP-001
+2025-09-04 12:57:03,308 - meshrider_mcp.core.test_runner - INFO - Executing UI step: navigate_to_wifi_settings
+2025-09-04 12:57:04,309 - meshrider_mcp.core.test_runner - INFO - Executing UI step: change_channel
+2025-09-04 12:57:04,810 - meshrider_mcp.core.test_runner - INFO - Executing UI step: apply_changes
+2025-09-04 12:57:04,811 - meshrider_mcp.core.test_runner - INFO - Executing hardware test: WiFi Config - MeshRider-AP-001
+2025-09-04 12:57:04,811 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'connect' with parameters: {}
+2025-09-04 12:57:04,811 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'execute' with parameters: {'cmd': 'iw dev wlan0 set channel 6'}
+2025-09-04 12:57:04,811 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'measure_signal' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:04,811 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'check_channel' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:04,811 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'verify_connectivity' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:04,811 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'analyze_throughput' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:04,812 - meshrider_mcp.core.validation_engine - INFO - Validating scenario with UI and hardware results
+2025-09-04 12:57:04,812 - meshrider_mcp.core.orchestrator - INFO - Executing scenario 2/4: Mesh Config - MeshRider-AP-001
+2025-09-04 12:57:04,812 - meshrider_mcp.core.ai_models - INFO - Gemini: Analyzing UI elements
+2025-09-04 12:57:04,912 - meshrider_mcp.core.test_runner - INFO - Executing UI test: Mesh Config - MeshRider-AP-001
+2025-09-04 12:57:04,913 - meshrider_mcp.core.test_runner - INFO - Executing UI step: navigate_to_mesh_settings
+2025-09-04 12:57:04,913 - meshrider_mcp.core.test_runner - INFO - Executing hardware test: Mesh Config - MeshRider-AP-001
+2025-09-04 12:57:04,913 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'connect' with parameters: {}
+2025-09-04 12:57:04,913 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'execute' with parameters: {'cmd': 'iw dev wlan0 set mesh_id MeshRider'}
+2025-09-04 12:57:04,913 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'measure_signal' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:04,913 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'check_channel' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:04,913 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'verify_connectivity' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:04,913 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'analyze_throughput' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:04,913 - meshrider_mcp.core.validation_engine - INFO - Validating scenario with UI and hardware results
+2025-09-04 12:57:04,913 - meshrider_mcp.core.orchestrator - INFO - Executing scenario 3/4: WiFi Config - MeshRider-STA-001
+2025-09-04 12:57:04,914 - meshrider_mcp.core.ai_models - INFO - Gemini: Analyzing UI elements
+2025-09-04 12:57:05,014 - meshrider_mcp.core.test_runner - INFO - Executing UI test: WiFi Config - MeshRider-STA-001
+2025-09-04 12:57:05,014 - meshrider_mcp.core.test_runner - INFO - Executing UI step: navigate_to_wifi_settings
+2025-09-04 12:57:06,016 - meshrider_mcp.core.test_runner - INFO - Executing UI step: change_channel
+2025-09-04 12:57:06,517 - meshrider_mcp.core.test_runner - INFO - Executing UI step: apply_changes
+2025-09-04 12:57:06,517 - meshrider_mcp.core.test_runner - INFO - Executing hardware test: WiFi Config - MeshRider-STA-001
+2025-09-04 12:57:06,517 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'connect' with parameters: {}
+2025-09-04 12:57:06,518 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'execute' with parameters: {'cmd': 'iw dev wlan0 set channel 6'}
+2025-09-04 12:57:06,518 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'measure_signal' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:06,518 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'check_channel' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:06,518 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'verify_connectivity' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:06,518 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'analyze_throughput' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:06,518 - meshrider_mcp.core.validation_engine - INFO - Validating scenario with UI and hardware results
+2025-09-04 12:57:06,518 - meshrider_mcp.core.orchestrator - INFO - Executing scenario 4/4: Mesh Config - MeshRider-STA-001
+2025-09-04 12:57:06,518 - meshrider_mcp.core.ai_models - INFO - Gemini: Analyzing UI elements
+2025-09-04 12:57:06,619 - meshrider_mcp.core.test_runner - INFO - Executing UI test: Mesh Config - MeshRider-STA-001
+2025-09-04 12:57:06,619 - meshrider_mcp.core.test_runner - INFO - Executing UI step: navigate_to_mesh_settings
+2025-09-04 12:57:06,619 - meshrider_mcp.core.test_runner - INFO - Executing hardware test: Mesh Config - MeshRider-STA-001
+2025-09-04 12:57:06,619 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'connect' with parameters: {}
+2025-09-04 12:57:06,619 - meshrider_mcp.core.mcp_tools - INFO - Executing ssh_meshrider_001 action 'execute' with parameters: {'cmd': 'iw dev wlan0 set mesh_id MeshRider'}
+2025-09-04 12:57:06,619 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'measure_signal' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:06,620 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'check_channel' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:06,620 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'verify_connectivity' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:06,620 - meshrider_mcp.core.mcp_tools - INFO - Executing rf_validation action 'analyze_throughput' with parameters: {'interface': 'wlan0'}
+2025-09-04 12:57:06,620 - meshrider_mcp.core.validation_engine - INFO - Validating scenario with UI and hardware results
+2025-09-04 12:57:06,620 - meshrider_mcp.core.ai_models - INFO - GPT-4: Generating insights
+2025-09-04 12:57:06,720 - meshrider_mcp.core.ai_models - INFO - Gemini: Generating insights
+2025-09-04 12:57:06,821 - meshrider_mcp.core.ai_models - INFO - Claude: Generating insights
+2025-09-04 12:57:06,922 - meshrider_mcp.core.ai_models - INFO - Copilot: Generating insights
+2025-09-04 12:57:07,023 - meshrider_mcp.core.validation_engine - INFO - Combining insights from multiple AI models
+2025-09-04 12:57:07,023 - meshrider_mcp.core.reporting - INFO - Generating AI-powered test report
+2025-09-04 12:57:07,023 - meshrider_mcp.core.orchestrator - INFO - Test suite completed successfully
+2025-09-04 12:57:07,023 - __main__ - INFO - ✅ MCP Foundation tests completed successfully!
+2025-09-04 12:57:07,023 - __main__ - INFO - Step 2: Running System Validation Tests
+2025-09-04 12:57:07,023 - __main__ - INFO - 🔧 Running System Validation Tests
+2025-09-04 12:57:07,023 - __main__ - INFO - ==================================================
+2025-09-04 12:57:07,023 - system_validation_tests - INFO - Starting system validation test suite
+2025-09-04 12:57:07,023 - system_validation_tests - INFO - Total tests to run: 11
+2025-09-04 12:57:07,023 - system_validation_tests - INFO - Running test 1/11: TEST_00001
+2025-09-04 12:57:07,023 - system_validation_tests - INFO - Running interface test: TEST_00001
+2025-09-04 12:57:07,026 - system_validation_tests - INFO - Test TEST_00001: FAIL
+2025-09-04 12:57:07,026 - system_validation_tests - INFO - Running test 2/11: TEST_00002
+2025-09-04 12:57:07,026 - system_validation_tests - INFO - Running interface test: TEST_00002
+2025-09-04 12:57:07,028 - system_validation_tests - INFO - Test TEST_00002: FAIL
+2025-09-04 12:57:07,028 - system_validation_tests - INFO - Running test 3/11: TEST_00003
+2025-09-04 12:57:07,028 - system_validation_tests - INFO - Running interface test: TEST_00003
+2025-09-04 12:57:07,030 - system_validation_tests - INFO - Test TEST_00003: FAIL
+2025-09-04 12:57:07,030 - system_validation_tests - INFO - Running test 4/11: TEST_00004
+2025-09-04 12:57:07,030 - system_validation_tests - INFO - Running process test: TEST_00004
+2025-09-04 12:57:07,032 - system_validation_tests - INFO - Test TEST_00004: FAIL
+2025-09-04 12:57:07,032 - system_validation_tests - INFO - Running test 5/11: TEST_00005
+2025-09-04 12:57:07,032 - system_validation_tests - INFO - Running program test: TEST_00005
+2025-09-04 12:57:07,034 - system_validation_tests - INFO - Test TEST_00005: PASS
+2025-09-04 12:57:07,034 - system_validation_tests - INFO - Running test 6/11: TEST_00006
+2025-09-04 12:57:07,034 - system_validation_tests - INFO - Running program test: TEST_00006
+2025-09-04 12:57:07,037 - system_validation_tests - INFO - Test TEST_00006: PASS
+2025-09-04 12:57:07,037 - system_validation_tests - INFO - Running test 7/11: TEST_00007
+2025-09-04 12:57:07,037 - system_validation_tests - INFO - Running program test: TEST_00007
+2025-09-04 12:57:07,039 - system_validation_tests - INFO - Test TEST_00007: FAIL
+2025-09-04 12:57:07,039 - system_validation_tests - INFO - Running test 8/11: TEST_00008
+2025-09-04 12:57:07,039 - system_validation_tests - INFO - Running program test: TEST_00008
+2025-09-04 12:57:07,041 - system_validation_tests - INFO - Test TEST_00008: FAIL
+2025-09-04 12:57:07,042 - system_validation_tests - INFO - Running test 9/11: TEST_00009
+2025-09-04 12:57:07,042 - system_validation_tests - INFO - Running program test: TEST_00009
+2025-09-04 12:57:07,044 - system_validation_tests - INFO - Test TEST_00009: FAIL
+2025-09-04 12:57:07,044 - system_validation_tests - INFO - Running test 10/11: TEST_00010
+2025-09-04 12:57:07,044 - system_validation_tests - INFO - Running resource test: TEST_00010
+2025-09-04 12:57:07,046 - system_validation_tests - INFO - Test TEST_00010: PASS
+2025-09-04 12:57:07,046 - system_validation_tests - INFO - Running test 11/11: TEST_00011
+2025-09-04 12:57:07,046 - system_validation_tests - INFO - Running resource test: TEST_00011
+2025-09-04 12:57:07,049 - system_validation_tests - INFO - Test TEST_00011: PASS
+2025-09-04 12:57:07,050 - system_validation_tests - INFO - System validation test suite completed
+2025-09-04 12:57:07,050 - __main__ - INFO - ✅ System validation tests completed successfully!
+2025-09-04 12:57:07,050 - __main__ - INFO - Step 3: Combining Test Results
+2025-09-04 12:57:07,050 - __main__ - INFO - 📊 Combining test results...
+2025-09-04 12:57:07,050 - __main__ - INFO - Step 4: Saving Results
+2025-09-04 12:57:07,052 - __main__ - INFO - 💾 Combined results saved to: enhanced_mcp_test_results_20250904_125707.json
+2025-09-04 12:57:07,052 - __main__ - INFO - Step 5: Starting Web Dashboard
+2025-09-04 12:57:07,052 - __main__ - INFO - 🌐 Starting web dashboard server...
+2025-09-04 12:57:10,103 - __main__ - INFO - ✅ Web dashboard started successfully!
+2025-09-04 12:57:10,103 - __main__ - INFO - 📊 Dashboard URL: http://localhost:5000
+2025-09-04 12:57:10,103 - __main__ - INFO - Step 6: Opening Web Browser
+2025-09-04 12:57:10,103 - __main__ - INFO - 🌐 Opening web browser...
+2025-09-04 12:57:12,125 - __main__ - INFO - ✅ Web browser opened: http://localhost:5000
+2025-09-04 12:57:12,126 - __main__ - INFO - ✅ Enhanced test suite completed! Web UI is now available.
+2025-09-04 12:57:12,126 - __main__ - INFO - 📊 Dashboard URL: http://localhost:5000
+2025-09-04 12:57:12,126 - __main__ - INFO - 🔧 Press Ctrl+C to stop the web server
+2025-09-04 12:57:46,047 - __main__ - INFO - 
+🛑 Shutting down...
+2025-09-04 12:57:46,048 - __main__ - INFO - 🛑 Stopping web dashboard server...
+2025-09-04 12:57:46,048 - __main__ - INFO - ✅ Web dashboard server stopped
+2025-09-04 12:57:46,048 - __main__ - INFO - ✅ Shutdown complete
+2025-09-04 12:57:46,048 - __main__ - INFO - ✅ Enhanced test suite execution completed successfully!

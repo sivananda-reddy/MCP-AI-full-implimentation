@@ -1,0 +1,183 @@
+{
+  "timestamp": "2025-09-04T13:28:43.098706",
+  "summary": {
+    "total_tests": 11,
+    "passed_tests": 4,
+    "failed_tests": 7,
+    "error_tests": 0,
+    "success_rate": 0.36363636363636365,
+    "overall_status": "FAIL"
+  },
+  "test_results": [
+    {
+      "test_id": "TEST_00001",
+      "test_name": "Check all interfaces are up - wlan0",
+      "command": "ifconfig wlan0",
+      "expected_result": "exists",
+      "actual_result": "Interface missing or down",
+      "status": "FAIL",
+      "execution_time": 0.0029878616333007812,
+      "timestamp": "2025-09-04 13:28:43.079483",
+      "details": {
+        "interface": "wlan0",
+        "exists": false,
+        "up": false,
+        "raw_output": ""
+      }
+    },
+    {
+      "test_id": "TEST_00002",
+      "test_name": "Check all interfaces are up - eth0",
+      "command": "ifconfig eth0",
+      "expected_result": "exists",
+      "actual_result": "Interface missing or down",
+      "status": "FAIL",
+      "execution_time": 0.0018939971923828125,
+      "timestamp": "2025-09-04 13:28:43.081416",
+      "details": {
+        "interface": "eth0",
+        "exists": false,
+        "up": false,
+        "raw_output": ""
+      }
+    },
+    {
+      "test_id": "TEST_00003",
+      "test_name": "Check all interfaces are up - eth1",
+      "command": "ifconfig eth1",
+      "expected_result": "exists",
+      "actual_result": "Interface missing or down",
+      "status": "FAIL",
+      "execution_time": 0.0017232894897460938,
+      "timestamp": "2025-09-04 13:28:43.083168",
+      "details": {
+        "interface": "eth1",
+        "exists": false,
+        "up": false,
+        "raw_output": ""
+      }
+    },
+    {
+      "test_id": "TEST_00004",
+      "test_name": "Check default programs are running",
+      "command": "ps | grep -E '(ath9k_watchdog|ath9k_tpcd)'",
+      "expected_result": "running",
+      "actual_result": "Found 0/2 processes: []",
+      "status": "FAIL",
+      "execution_time": 0.002122163772583008,
+      "timestamp": "2025-09-04 13:28:43.085328",
+      "details": {
+        "processes": [
+          "ath9k_watchdog",
+          "ath9k_tpcd"
+        ],
+        "found": [],
+        "all_running": false,
+        "raw_output": ""
+      }
+    },
+    {
+      "test_id": "TEST_00005",
+      "test_name": "Check programs installed - socat",
+      "command": "ls /usr/bin/socat",
+      "expected_result": "exists",
+      "actual_result": "Program exists",
+      "status": "PASS",
+      "execution_time": 0.0017611980438232422,
+      "timestamp": "2025-09-04 13:28:43.087121",
+      "details": {
+        "program": "socat",
+        "exists": true,
+        "raw_output": "/usr/bin/socat\n"
+      }
+    },
+    {
+      "test_id": "TEST_00006",
+      "test_name": "Check programs installed - iperf3",
+      "command": "ls /usr/bin/iperf3",
+      "expected_result": "exists",
+      "actual_result": "Program exists",
+      "status": "PASS",
+      "execution_time": 0.0017409324645996094,
+      "timestamp": "2025-09-04 13:28:43.088887",
+      "details": {
+        "program": "iperf3",
+        "exists": true,
+        "raw_output": "/usr/bin/iperf3\n"
+      }
+    },
+    {
+      "test_id": "TEST_00007",
+      "test_name": "Check programs installed - dl-prism-ctrl",
+      "command": "ls /usr/bin/dl-prism-ctrl",
+      "expected_result": "exists",
+      "actual_result": "Program not found",
+      "status": "FAIL",
+      "execution_time": 0.0018045902252197266,
+      "timestamp": "2025-09-04 13:28:43.090724",
+      "details": {
+        "program": "dl-prism-ctrl",
+        "exists": false,
+        "raw_output": ""
+      }
+    },
+    {
+      "test_id": "TEST_00008",
+      "test_name": "Check programs installed - sr-ctrl-usb",
+      "command": "ls /usr/bin/sr-ctrl-usb",
+      "expected_result": "exists",
+      "actual_result": "Program not found",
+      "status": "FAIL",
+      "execution_time": 0.0017330646514892578,
+      "timestamp": "2025-09-04 13:28:43.092487",
+      "details": {
+        "program": "sr-ctrl-usb",
+        "exists": false,
+        "raw_output": ""
+      }
+    },
+    {
+      "test_id": "TEST_00009",
+      "test_name": "Check programs installed - sysutils",
+      "command": "ls /usr/bin/sysutils",
+      "expected_result": "exists",
+      "actual_result": "Program not found",
+      "status": "FAIL",
+      "execution_time": 0.0017223358154296875,
+      "timestamp": "2025-09-04 13:28:43.094241",
+      "details": {
+        "program": "sysutils",
+        "exists": false,
+        "raw_output": ""
+      }
+    },
+    {
+      "test_id": "TEST_00010",
+      "test_name": "Check typical CPU% and Memory usage - top",
+      "command": "top -bn1 | head -20",
+      "expected_result": "no program > 10%, Load average: No more than 1 at idle state",
+      "actual_result": "Load average: 0.00, 0.00, 0.00, CPU usage: OK",
+      "status": "PASS",
+      "execution_time": 0.002251148223876953,
+      "timestamp": "2025-09-04 13:28:43.096529",
+      "details": {
+        "resource": "cpu_memory",
+        "raw_output": ""
+      }
+    },
+    {
+      "test_id": "TEST_00011",
+      "test_name": "Check typical CPU% and Memory usage - free",
+      "command": "free -m",
+      "expected_result": "used < 32000",
+      "actual_result": "Used memory: 14877MB, Status: OK",
+      "status": "PASS",
+      "execution_time": 0.001994609832763672,
+      "timestamp": "2025-09-04 13:28:43.098593",
+      "details": {
+        "resource": "memory",
+        "raw_output": "              total        used        free      shared  buff/cache   available\nMem:          64040       14877       13335        2693       35827       45783\nSwap:             0           0           0\n"
+      }
+    }
+  ]
+}

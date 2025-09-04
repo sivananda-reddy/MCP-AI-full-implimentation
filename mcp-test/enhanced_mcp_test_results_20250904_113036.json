@@ -1,0 +1,2079 @@
+{
+  "timestamp": "2025-09-04T11:30:36.856491",
+  "test_suite": "Enhanced MeshRider MCP Foundation + System Validation",
+  "summary": {
+    "total_tests": 15,
+    "passed_tests": 4,
+    "failed_tests": 11,
+    "success_rate": 0.26666666666666666,
+    "overall_status": "FAIL"
+  },
+  "mcp_foundation": {
+    "summary": {
+      "total_scenarios": 4,
+      "passed_scenarios": 0,
+      "failed_scenarios": 4,
+      "success_rate": 0.0
+    },
+    "results": {
+      "devices": [
+        {
+          "id": "meshrider_001",
+          "name": "MeshRider-AP-001",
+          "ip": "10.223.8.241",
+          "discovered_by": "gpt4",
+          "confidence": 0.9
+        },
+        {
+          "id": "meshrider_002",
+          "name": "MeshRider-STA-001",
+          "ip": "10.223.8.187",
+          "discovered_by": "gpt4",
+          "confidence": 0.9
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "WiFi Config - MeshRider-AP-001",
+          "type": "wifi_config",
+          "device": {
+            "id": "meshrider_001",
+            "name": "MeshRider-AP-001",
+            "ip": "10.223.8.241",
+            "discovered_by": "gpt4",
+            "confidence": 0.9
+          },
+          "steps": [
+            {
+              "action": "navigate_to_wifi_settings",
+              "target": "wifi_settings_page"
+            },
+            {
+              "action": "change_channel",
+              "target": "channel_dropdown",
+              "value": 6
+            },
+            {
+              "action": "apply_changes",
+              "target": "apply_button"
+            }
+          ],
+          "confidence": 0.9,
+          "validated_by": "Claude",
+          "validation_timestamp": 2318556.861512453,
+          "improved_by": "Copilot",
+          "improvement_timestamp": 2318556.962069383,
+          "retry_config": {
+            "max_retries": 3,
+            "retry_delay": 5,
+            "backoff_factor": 2
+          }
+        },
+        {
+          "name": "Mesh Config - MeshRider-AP-001",
+          "type": "mesh_config",
+          "device": {
+            "id": "meshrider_001",
+            "name": "MeshRider-AP-001",
+            "ip": "10.223.8.241",
+            "discovered_by": "gpt4",
+            "confidence": 0.9
+          },
+          "steps": [
+            {
+              "action": "navigate_to_mesh_settings",
+              "target": "mesh_settings_page"
+            },
+            {
+              "action": "enable_mesh_mode",
+              "target": "mesh_toggle"
+            },
+            {
+              "action": "set_mesh_id",
+              "target": "mesh_id_field",
+              "value": "MeshRider"
+            }
+          ],
+          "confidence": 0.88,
+          "validated_by": "Claude",
+          "validation_timestamp": 2318556.861514277,
+          "improved_by": "Copilot",
+          "improvement_timestamp": 2318556.962072923,
+          "retry_config": {
+            "max_retries": 3,
+            "retry_delay": 5,
+            "backoff_factor": 2
+          }
+        },
+        {
+          "name": "WiFi Config - MeshRider-STA-001",
+          "type": "wifi_config",
+          "device": {
+            "id": "meshrider_002",
+            "name": "MeshRider-STA-001",
+            "ip": "10.223.8.187",
+            "discovered_by": "gpt4",
+            "confidence": 0.9
+          },
+          "steps": [
+            {
+              "action": "navigate_to_wifi_settings",
+              "target": "wifi_settings_page"
+            },
+            {
+              "action": "change_channel",
+              "target": "channel_dropdown",
+              "value": 6
+            },
+            {
+              "action": "apply_changes",
+              "target": "apply_button"
+            }
+          ],
+          "confidence": 0.9,
+          "validated_by": "Claude",
+          "validation_timestamp": 2318556.861515195,
+          "improved_by": "Copilot",
+          "improvement_timestamp": 2318556.96207432,
+          "retry_config": {
+            "max_retries": 3,
+            "retry_delay": 5,
+            "backoff_factor": 2
+          }
+        },
+        {
+          "name": "Mesh Config - MeshRider-STA-001",
+          "type": "mesh_config",
+          "device": {
+            "id": "meshrider_002",
+            "name": "MeshRider-STA-001",
+            "ip": "10.223.8.187",
+            "discovered_by": "gpt4",
+            "confidence": 0.9
+          },
+          "steps": [
+            {
+              "action": "navigate_to_mesh_settings",
+              "target": "mesh_settings_page"
+            },
+            {
+              "action": "enable_mesh_mode",
+              "target": "mesh_toggle"
+            },
+            {
+              "action": "set_mesh_id",
+              "target": "mesh_id_field",
+              "value": "MeshRider"
+            }
+          ],
+          "confidence": 0.88,
+          "validated_by": "Claude",
+          "validation_timestamp": 2318556.861516006,
+          "improved_by": "Copilot",
+          "improvement_timestamp": 2318556.96207524,
+          "retry_config": {
+            "max_retries": 3,
+            "retry_delay": 5,
+            "backoff_factor": 2
+          }
+        }
+      ],
+      "results": {
+        "start_time": 1756956632.9906585,
+        "scenarios": [
+          {
+            "scenario": {
+              "name": "WiFi Config - MeshRider-AP-001",
+              "type": "wifi_config",
+              "device": {
+                "id": "meshrider_001",
+                "name": "MeshRider-AP-001",
+                "ip": "10.223.8.241",
+                "discovered_by": "gpt4",
+                "confidence": 0.9
+              },
+              "steps": [
+                {
+                  "action": "navigate_to_wifi_settings",
+                  "target": "wifi_settings_page"
+                },
+                {
+                  "action": "change_channel",
+                  "target": "channel_dropdown",
+                  "value": 6
+                },
+                {
+                  "action": "apply_changes",
+                  "target": "apply_button"
+                }
+              ],
+              "confidence": 0.9,
+              "validated_by": "Claude",
+              "validation_timestamp": 2318556.861512453,
+              "improved_by": "Copilot",
+              "improvement_timestamp": 2318556.962069383,
+              "retry_config": {
+                "max_retries": 3,
+                "retry_delay": 5,
+                "backoff_factor": 2
+              }
+            },
+            "ui_result": {
+              "scenario": {
+                "name": "WiFi Config - MeshRider-AP-001",
+                "type": "wifi_config",
+                "device": {
+                  "id": "meshrider_001",
+                  "name": "MeshRider-AP-001",
+                  "ip": "10.223.8.241",
+                  "discovered_by": "gpt4",
+                  "confidence": 0.9
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_wifi_settings",
+                    "target": "wifi_settings_page"
+                  },
+                  {
+                    "action": "change_channel",
+                    "target": "channel_dropdown",
+                    "value": 6
+                  },
+                  {
+                    "action": "apply_changes",
+                    "target": "apply_button"
+                  }
+                ],
+                "confidence": 0.9,
+                "validated_by": "Claude",
+                "validation_timestamp": 2318556.861512453,
+                "improved_by": "Copilot",
+                "improvement_timestamp": 2318556.962069383,
+                "retry_config": {
+                  "max_retries": 3,
+                  "retry_delay": 5,
+                  "backoff_factor": 2
+                }
+              },
+              "ui_analysis": {
+                "elements": [
+                  "wifi_settings",
+                  "channel_dropdown",
+                  "apply_button"
+                ],
+                "confidence": 0.85
+              },
+              "steps": [
+                {
+                  "action": "navigate_to_wifi_settings",
+                  "status": "success",
+                  "url": "/wifi-settings",
+                  "title": "WiFi Settings"
+                },
+                {
+                  "action": "change_channel",
+                  "status": "success",
+                  "channel": 6,
+                  "element": "channel_dropdown"
+                },
+                {
+                  "action": "apply_changes",
+                  "status": "unknown",
+                  "error": "Unknown action: apply_changes"
+                }
+              ],
+              "status": "failed",
+              "start_time": 1756956633.091268,
+              "error": "Unknown action: apply_changes",
+              "end_time": 1756956634.593875,
+              "duration": 1.5026068687438965
+            },
+            "hw_result": {
+              "scenario": {
+                "name": "WiFi Config - MeshRider-AP-001",
+                "type": "wifi_config",
+                "device": {
+                  "id": "meshrider_001",
+                  "name": "MeshRider-AP-001",
+                  "ip": "10.223.8.241",
+                  "discovered_by": "gpt4",
+                  "confidence": 0.9
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_wifi_settings",
+                    "target": "wifi_settings_page"
+                  },
+                  {
+                    "action": "change_channel",
+                    "target": "channel_dropdown",
+                    "value": 6
+                  },
+                  {
+                    "action": "apply_changes",
+                    "target": "apply_button"
+                  }
+                ],
+                "confidence": 0.9,
+                "validated_by": "Claude",
+                "validation_timestamp": 2318556.861512453,
+                "improved_by": "Copilot",
+                "improvement_timestamp": 2318556.962069383,
+                "retry_config": {
+                  "max_retries": 3,
+                  "retry_delay": 5,
+                  "backoff_factor": 2
+                }
+              },
+              "commands": [
+                {
+                  "status": "success",
+                  "tool": "ssh_meshrider_001",
+                  "action": "connect",
+                  "result": "Tool executed successfully"
+                },
+                {
+                  "status": "success",
+                  "tool": "ssh_meshrider_001",
+                  "action": "execute",
+                  "result": "Tool executed successfully"
+                }
+              ],
+              "rf_measurements": {
+                "signal_strength": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "measure_signal",
+                  "result": "Tool executed successfully"
+                },
+                "channel": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "check_channel",
+                  "result": "Tool executed successfully"
+                },
+                "connectivity": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "verify_connectivity",
+                  "result": "Tool executed successfully"
+                },
+                "throughput": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "analyze_throughput",
+                  "result": "Tool executed successfully"
+                }
+              },
+              "status": "success",
+              "start_time": 1756956634.5939713,
+              "end_time": 1756956634.5942748,
+              "duration": 0.00030350685119628906
+            },
+            "validation": {
+              "passed": false,
+              "confidence": 0.3,
+              "ui_validation": {
+                "passed": false,
+                "status": "failed"
+              },
+              "hw_validation": {
+                "passed": true,
+                "status": "success"
+              },
+              "reasoning": "UI: FAIL, Hardware: PASS",
+              "timestamp": 2318558.56598051
+            },
+            "timestamp": 1756956634.5943391
+          },
+          {
+            "scenario": {
+              "name": "Mesh Config - MeshRider-AP-001",
+              "type": "mesh_config",
+              "device": {
+                "id": "meshrider_001",
+                "name": "MeshRider-AP-001",
+                "ip": "10.223.8.241",
+                "discovered_by": "gpt4",
+                "confidence": 0.9
+              },
+              "steps": [
+                {
+                  "action": "navigate_to_mesh_settings",
+                  "target": "mesh_settings_page"
+                },
+                {
+                  "action": "enable_mesh_mode",
+                  "target": "mesh_toggle"
+                },
+                {
+                  "action": "set_mesh_id",
+                  "target": "mesh_id_field",
+                  "value": "MeshRider"
+                }
+              ],
+              "confidence": 0.88,
+              "validated_by": "Claude",
+              "validation_timestamp": 2318556.861514277,
+              "improved_by": "Copilot",
+              "improvement_timestamp": 2318556.962072923,
+              "retry_config": {
+                "max_retries": 3,
+                "retry_delay": 5,
+                "backoff_factor": 2
+              }
+            },
+            "ui_result": {
+              "scenario": {
+                "name": "Mesh Config - MeshRider-AP-001",
+                "type": "mesh_config",
+                "device": {
+                  "id": "meshrider_001",
+                  "name": "MeshRider-AP-001",
+                  "ip": "10.223.8.241",
+                  "discovered_by": "gpt4",
+                  "confidence": 0.9
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_mesh_settings",
+                    "target": "mesh_settings_page"
+                  },
+                  {
+                    "action": "enable_mesh_mode",
+                    "target": "mesh_toggle"
+                  },
+                  {
+                    "action": "set_mesh_id",
+                    "target": "mesh_id_field",
+                    "value": "MeshRider"
+                  }
+                ],
+                "confidence": 0.88,
+                "validated_by": "Claude",
+                "validation_timestamp": 2318556.861514277,
+                "improved_by": "Copilot",
+                "improvement_timestamp": 2318556.962072923,
+                "retry_config": {
+                  "max_retries": 3,
+                  "retry_delay": 5,
+                  "backoff_factor": 2
+                }
+              },
+              "ui_analysis": {
+                "elements": [
+                  "wifi_settings",
+                  "channel_dropdown",
+                  "apply_button"
+                ],
+                "confidence": 0.85
+              },
+              "steps": [
+                {
+                  "action": "navigate_to_mesh_settings",
+                  "status": "unknown",
+                  "error": "Unknown action: navigate_to_mesh_settings"
+                }
+              ],
+              "status": "failed",
+              "start_time": 1756956634.6949885,
+              "error": "Unknown action: navigate_to_mesh_settings",
+              "end_time": 1756956634.6950743,
+              "duration": 8.58306884765625e-05
+            },
+            "hw_result": {
+              "scenario": {
+                "name": "Mesh Config - MeshRider-AP-001",
+                "type": "mesh_config",
+                "device": {
+                  "id": "meshrider_001",
+                  "name": "MeshRider-AP-001",
+                  "ip": "10.223.8.241",
+                  "discovered_by": "gpt4",
+                  "confidence": 0.9
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_mesh_settings",
+                    "target": "mesh_settings_page"
+                  },
+                  {
+                    "action": "enable_mesh_mode",
+                    "target": "mesh_toggle"
+                  },
+                  {
+                    "action": "set_mesh_id",
+                    "target": "mesh_id_field",
+                    "value": "MeshRider"
+                  }
+                ],
+                "confidence": 0.88,
+                "validated_by": "Claude",
+                "validation_timestamp": 2318556.861514277,
+                "improved_by": "Copilot",
+                "improvement_timestamp": 2318556.962072923,
+                "retry_config": {
+                  "max_retries": 3,
+                  "retry_delay": 5,
+                  "backoff_factor": 2
+                }
+              },
+              "commands": [
+                {
+                  "status": "success",
+                  "tool": "ssh_meshrider_001",
+                  "action": "connect",
+                  "result": "Tool executed successfully"
+                },
+                {
+                  "status": "success",
+                  "tool": "ssh_meshrider_001",
+                  "action": "execute",
+                  "result": "Tool executed successfully"
+                }
+              ],
+              "rf_measurements": {
+                "signal_strength": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "measure_signal",
+                  "result": "Tool executed successfully"
+                },
+                "channel": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "check_channel",
+                  "result": "Tool executed successfully"
+                },
+                "connectivity": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "verify_connectivity",
+                  "result": "Tool executed successfully"
+                },
+                "throughput": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "analyze_throughput",
+                  "result": "Tool executed successfully"
+                }
+              },
+              "status": "success",
+              "start_time": 1756956634.6951277,
+              "end_time": 1756956634.695601,
+              "duration": 0.00047326087951660156
+            },
+            "validation": {
+              "passed": false,
+              "confidence": 0.3,
+              "ui_validation": {
+                "passed": false,
+                "status": "failed"
+              },
+              "hw_validation": {
+                "passed": true,
+                "status": "success"
+              },
+              "reasoning": "UI: FAIL, Hardware: PASS",
+              "timestamp": 2318558.667309765
+            },
+            "timestamp": 1756956634.6956685
+          },
+          {
+            "scenario": {
+              "name": "WiFi Config - MeshRider-STA-001",
+              "type": "wifi_config",
+              "device": {
+                "id": "meshrider_002",
+                "name": "MeshRider-STA-001",
+                "ip": "10.223.8.187",
+                "discovered_by": "gpt4",
+                "confidence": 0.9
+              },
+              "steps": [
+                {
+                  "action": "navigate_to_wifi_settings",
+                  "target": "wifi_settings_page"
+                },
+                {
+                  "action": "change_channel",
+                  "target": "channel_dropdown",
+                  "value": 6
+                },
+                {
+                  "action": "apply_changes",
+                  "target": "apply_button"
+                }
+              ],
+              "confidence": 0.9,
+              "validated_by": "Claude",
+              "validation_timestamp": 2318556.861515195,
+              "improved_by": "Copilot",
+              "improvement_timestamp": 2318556.96207432,
+              "retry_config": {
+                "max_retries": 3,
+                "retry_delay": 5,
+                "backoff_factor": 2
+              }
+            },
+            "ui_result": {
+              "scenario": {
+                "name": "WiFi Config - MeshRider-STA-001",
+                "type": "wifi_config",
+                "device": {
+                  "id": "meshrider_002",
+                  "name": "MeshRider-STA-001",
+                  "ip": "10.223.8.187",
+                  "discovered_by": "gpt4",
+                  "confidence": 0.9
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_wifi_settings",
+                    "target": "wifi_settings_page"
+                  },
+                  {
+                    "action": "change_channel",
+                    "target": "channel_dropdown",
+                    "value": 6
+                  },
+                  {
+                    "action": "apply_changes",
+                    "target": "apply_button"
+                  }
+                ],
+                "confidence": 0.9,
+                "validated_by": "Claude",
+                "validation_timestamp": 2318556.861515195,
+                "improved_by": "Copilot",
+                "improvement_timestamp": 2318556.96207432,
+                "retry_config": {
+                  "max_retries": 3,
+                  "retry_delay": 5,
+                  "backoff_factor": 2
+                }
+              },
+              "ui_analysis": {
+                "elements": [
+                  "wifi_settings",
+                  "channel_dropdown",
+                  "apply_button"
+                ],
+                "confidence": 0.85
+              },
+              "steps": [
+                {
+                  "action": "navigate_to_wifi_settings",
+                  "status": "success",
+                  "url": "/wifi-settings",
+                  "title": "WiFi Settings"
+                },
+                {
+                  "action": "change_channel",
+                  "status": "success",
+                  "channel": 6,
+                  "element": "channel_dropdown"
+                },
+                {
+                  "action": "apply_changes",
+                  "status": "unknown",
+                  "error": "Unknown action: apply_changes"
+                }
+              ],
+              "status": "failed",
+              "start_time": 1756956634.7963204,
+              "error": "Unknown action: apply_changes",
+              "end_time": 1756956636.2986069,
+              "duration": 1.502286434173584
+            },
+            "hw_result": {
+              "scenario": {
+                "name": "WiFi Config - MeshRider-STA-001",
+                "type": "wifi_config",
+                "device": {
+                  "id": "meshrider_002",
+                  "name": "MeshRider-STA-001",
+                  "ip": "10.223.8.187",
+                  "discovered_by": "gpt4",
+                  "confidence": 0.9
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_wifi_settings",
+                    "target": "wifi_settings_page"
+                  },
+                  {
+                    "action": "change_channel",
+                    "target": "channel_dropdown",
+                    "value": 6
+                  },
+                  {
+                    "action": "apply_changes",
+                    "target": "apply_button"
+                  }
+                ],
+                "confidence": 0.9,
+                "validated_by": "Claude",
+                "validation_timestamp": 2318556.861515195,
+                "improved_by": "Copilot",
+                "improvement_timestamp": 2318556.96207432,
+                "retry_config": {
+                  "max_retries": 3,
+                  "retry_delay": 5,
+                  "backoff_factor": 2
+                }
+              },
+              "commands": [
+                {
+                  "status": "success",
+                  "tool": "ssh_meshrider_001",
+                  "action": "connect",
+                  "result": "Tool executed successfully"
+                },
+                {
+                  "status": "success",
+                  "tool": "ssh_meshrider_001",
+                  "action": "execute",
+                  "result": "Tool executed successfully"
+                }
+              ],
+              "rf_measurements": {
+                "signal_strength": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "measure_signal",
+                  "result": "Tool executed successfully"
+                },
+                "channel": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "check_channel",
+                  "result": "Tool executed successfully"
+                },
+                "connectivity": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "verify_connectivity",
+                  "result": "Tool executed successfully"
+                },
+                "throughput": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "analyze_throughput",
+                  "result": "Tool executed successfully"
+                }
+              },
+              "status": "success",
+              "start_time": 1756956636.2987032,
+              "end_time": 1756956636.299108,
+              "duration": 0.0004048347473144531
+            },
+            "validation": {
+              "passed": false,
+              "confidence": 0.3,
+              "ui_validation": {
+                "passed": false,
+                "status": "failed"
+              },
+              "hw_validation": {
+                "passed": true,
+                "status": "success"
+              },
+              "reasoning": "UI: FAIL, Hardware: PASS",
+              "timestamp": 2318560.270823983
+            },
+            "timestamp": 1756956636.2991855
+          },
+          {
+            "scenario": {
+              "name": "Mesh Config - MeshRider-STA-001",
+              "type": "mesh_config",
+              "device": {
+                "id": "meshrider_002",
+                "name": "MeshRider-STA-001",
+                "ip": "10.223.8.187",
+                "discovered_by": "gpt4",
+                "confidence": 0.9
+              },
+              "steps": [
+                {
+                  "action": "navigate_to_mesh_settings",
+                  "target": "mesh_settings_page"
+                },
+                {
+                  "action": "enable_mesh_mode",
+                  "target": "mesh_toggle"
+                },
+                {
+                  "action": "set_mesh_id",
+                  "target": "mesh_id_field",
+                  "value": "MeshRider"
+                }
+              ],
+              "confidence": 0.88,
+              "validated_by": "Claude",
+              "validation_timestamp": 2318556.861516006,
+              "improved_by": "Copilot",
+              "improvement_timestamp": 2318556.96207524,
+              "retry_config": {
+                "max_retries": 3,
+                "retry_delay": 5,
+                "backoff_factor": 2
+              }
+            },
+            "ui_result": {
+              "scenario": {
+                "name": "Mesh Config - MeshRider-STA-001",
+                "type": "mesh_config",
+                "device": {
+                  "id": "meshrider_002",
+                  "name": "MeshRider-STA-001",
+                  "ip": "10.223.8.187",
+                  "discovered_by": "gpt4",
+                  "confidence": 0.9
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_mesh_settings",
+                    "target": "mesh_settings_page"
+                  },
+                  {
+                    "action": "enable_mesh_mode",
+                    "target": "mesh_toggle"
+                  },
+                  {
+                    "action": "set_mesh_id",
+                    "target": "mesh_id_field",
+                    "value": "MeshRider"
+                  }
+                ],
+                "confidence": 0.88,
+                "validated_by": "Claude",
+                "validation_timestamp": 2318556.861516006,
+                "improved_by": "Copilot",
+                "improvement_timestamp": 2318556.96207524,
+                "retry_config": {
+                  "max_retries": 3,
+                  "retry_delay": 5,
+                  "backoff_factor": 2
+                }
+              },
+              "ui_analysis": {
+                "elements": [
+                  "wifi_settings",
+                  "channel_dropdown",
+                  "apply_button"
+                ],
+                "confidence": 0.85
+              },
+              "steps": [
+                {
+                  "action": "navigate_to_mesh_settings",
+                  "status": "unknown",
+                  "error": "Unknown action: navigate_to_mesh_settings"
+                }
+              ],
+              "status": "failed",
+              "start_time": 1756956636.3999598,
+              "error": "Unknown action: navigate_to_mesh_settings",
+              "end_time": 1756956636.4000742,
+              "duration": 0.00011444091796875
+            },
+            "hw_result": {
+              "scenario": {
+                "name": "Mesh Config - MeshRider-STA-001",
+                "type": "mesh_config",
+                "device": {
+                  "id": "meshrider_002",
+                  "name": "MeshRider-STA-001",
+                  "ip": "10.223.8.187",
+                  "discovered_by": "gpt4",
+                  "confidence": 0.9
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_mesh_settings",
+                    "target": "mesh_settings_page"
+                  },
+                  {
+                    "action": "enable_mesh_mode",
+                    "target": "mesh_toggle"
+                  },
+                  {
+                    "action": "set_mesh_id",
+                    "target": "mesh_id_field",
+                    "value": "MeshRider"
+                  }
+                ],
+                "confidence": 0.88,
+                "validated_by": "Claude",
+                "validation_timestamp": 2318556.861516006,
+                "improved_by": "Copilot",
+                "improvement_timestamp": 2318556.96207524,
+                "retry_config": {
+                  "max_retries": 3,
+                  "retry_delay": 5,
+                  "backoff_factor": 2
+                }
+              },
+              "commands": [
+                {
+                  "status": "success",
+                  "tool": "ssh_meshrider_001",
+                  "action": "connect",
+                  "result": "Tool executed successfully"
+                },
+                {
+                  "status": "success",
+                  "tool": "ssh_meshrider_001",
+                  "action": "execute",
+                  "result": "Tool executed successfully"
+                }
+              ],
+              "rf_measurements": {
+                "signal_strength": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "measure_signal",
+                  "result": "Tool executed successfully"
+                },
+                "channel": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "check_channel",
+                  "result": "Tool executed successfully"
+                },
+                "connectivity": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "verify_connectivity",
+                  "result": "Tool executed successfully"
+                },
+                "throughput": {
+                  "status": "success",
+                  "tool": "rf_validation",
+                  "action": "analyze_throughput",
+                  "result": "Tool executed successfully"
+                }
+              },
+              "status": "success",
+              "start_time": 1756956636.4001606,
+              "end_time": 1756956636.400696,
+              "duration": 0.0005354881286621094
+            },
+            "validation": {
+              "passed": false,
+              "confidence": 0.3,
+              "ui_validation": {
+                "passed": false,
+                "status": "failed"
+              },
+              "hw_validation": {
+                "passed": true,
+                "status": "success"
+              },
+              "reasoning": "UI: FAIL, Hardware: PASS",
+              "timestamp": 2318560.37244019
+            },
+            "timestamp": 1756956636.4008045
+          }
+        ],
+        "summary": {
+          "total_scenarios": 4,
+          "passed_scenarios": 0,
+          "failed_scenarios": 4,
+          "success_rate": 0.0
+        },
+        "ai_insights": {
+          "performance_analysis": [
+            "gpt4: Analysis by GPT-4",
+            "gemini: Analysis by Gemini",
+            "claude: Analysis by Claude",
+            "copilot: Analysis by Copilot"
+          ],
+          "recommendations": [
+            "Monitor performance",
+            "Optimize configuration"
+          ],
+          "risk_assessment": "medium",
+          "confidence": 0.88
+        },
+        "end_time": 1756956636.8042333
+      },
+      "report": {
+        "report_id": "meshrider_test_1756956636",
+        "timestamp": "2025-09-04T11:30:36.804420",
+        "summary": {
+          "total_devices": 0,
+          "total_scenarios": 0,
+          "passed_scenarios": 0,
+          "failed_scenarios": 0,
+          "success_rate": 0,
+          "test_duration": 0,
+          "overall_status": "FAIL"
+        },
+        "detailed_results": {
+          "devices": [],
+          "scenarios": [
+            {
+              "scenario": {
+                "name": "WiFi Config - MeshRider-AP-001",
+                "type": "wifi_config",
+                "device": {
+                  "id": "meshrider_001",
+                  "name": "MeshRider-AP-001",
+                  "ip": "10.223.8.241",
+                  "discovered_by": "gpt4",
+                  "confidence": 0.9
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_wifi_settings",
+                    "target": "wifi_settings_page"
+                  },
+                  {
+                    "action": "change_channel",
+                    "target": "channel_dropdown",
+                    "value": 6
+                  },
+                  {
+                    "action": "apply_changes",
+                    "target": "apply_button"
+                  }
+                ],
+                "confidence": 0.9,
+                "validated_by": "Claude",
+                "validation_timestamp": 2318556.861512453,
+                "improved_by": "Copilot",
+                "improvement_timestamp": 2318556.962069383,
+                "retry_config": {
+                  "max_retries": 3,
+                  "retry_delay": 5,
+                  "backoff_factor": 2
+                }
+              },
+              "ui_result": {
+                "scenario": {
+                  "name": "WiFi Config - MeshRider-AP-001",
+                  "type": "wifi_config",
+                  "device": {
+                    "id": "meshrider_001",
+                    "name": "MeshRider-AP-001",
+                    "ip": "10.223.8.241",
+                    "discovered_by": "gpt4",
+                    "confidence": 0.9
+                  },
+                  "steps": [
+                    {
+                      "action": "navigate_to_wifi_settings",
+                      "target": "wifi_settings_page"
+                    },
+                    {
+                      "action": "change_channel",
+                      "target": "channel_dropdown",
+                      "value": 6
+                    },
+                    {
+                      "action": "apply_changes",
+                      "target": "apply_button"
+                    }
+                  ],
+                  "confidence": 0.9,
+                  "validated_by": "Claude",
+                  "validation_timestamp": 2318556.861512453,
+                  "improved_by": "Copilot",
+                  "improvement_timestamp": 2318556.962069383,
+                  "retry_config": {
+                    "max_retries": 3,
+                    "retry_delay": 5,
+                    "backoff_factor": 2
+                  }
+                },
+                "ui_analysis": {
+                  "elements": [
+                    "wifi_settings",
+                    "channel_dropdown",
+                    "apply_button"
+                  ],
+                  "confidence": 0.85
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_wifi_settings",
+                    "status": "success",
+                    "url": "/wifi-settings",
+                    "title": "WiFi Settings"
+                  },
+                  {
+                    "action": "change_channel",
+                    "status": "success",
+                    "channel": 6,
+                    "element": "channel_dropdown"
+                  },
+                  {
+                    "action": "apply_changes",
+                    "status": "unknown",
+                    "error": "Unknown action: apply_changes"
+                  }
+                ],
+                "status": "failed",
+                "start_time": 1756956633.091268,
+                "error": "Unknown action: apply_changes",
+                "end_time": 1756956634.593875,
+                "duration": 1.5026068687438965
+              },
+              "hw_result": {
+                "scenario": {
+                  "name": "WiFi Config - MeshRider-AP-001",
+                  "type": "wifi_config",
+                  "device": {
+                    "id": "meshrider_001",
+                    "name": "MeshRider-AP-001",
+                    "ip": "10.223.8.241",
+                    "discovered_by": "gpt4",
+                    "confidence": 0.9
+                  },
+                  "steps": [
+                    {
+                      "action": "navigate_to_wifi_settings",
+                      "target": "wifi_settings_page"
+                    },
+                    {
+                      "action": "change_channel",
+                      "target": "channel_dropdown",
+                      "value": 6
+                    },
+                    {
+                      "action": "apply_changes",
+                      "target": "apply_button"
+                    }
+                  ],
+                  "confidence": 0.9,
+                  "validated_by": "Claude",
+                  "validation_timestamp": 2318556.861512453,
+                  "improved_by": "Copilot",
+                  "improvement_timestamp": 2318556.962069383,
+                  "retry_config": {
+                    "max_retries": 3,
+                    "retry_delay": 5,
+                    "backoff_factor": 2
+                  }
+                },
+                "commands": [
+                  {
+                    "status": "success",
+                    "tool": "ssh_meshrider_001",
+                    "action": "connect",
+                    "result": "Tool executed successfully"
+                  },
+                  {
+                    "status": "success",
+                    "tool": "ssh_meshrider_001",
+                    "action": "execute",
+                    "result": "Tool executed successfully"
+                  }
+                ],
+                "rf_measurements": {
+                  "signal_strength": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "measure_signal",
+                    "result": "Tool executed successfully"
+                  },
+                  "channel": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "check_channel",
+                    "result": "Tool executed successfully"
+                  },
+                  "connectivity": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "verify_connectivity",
+                    "result": "Tool executed successfully"
+                  },
+                  "throughput": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "analyze_throughput",
+                    "result": "Tool executed successfully"
+                  }
+                },
+                "status": "success",
+                "start_time": 1756956634.5939713,
+                "end_time": 1756956634.5942748,
+                "duration": 0.00030350685119628906
+              },
+              "validation": {
+                "passed": false,
+                "confidence": 0.3,
+                "ui_validation": {
+                  "passed": false,
+                  "status": "failed"
+                },
+                "hw_validation": {
+                  "passed": true,
+                  "status": "success"
+                },
+                "reasoning": "UI: FAIL, Hardware: PASS",
+                "timestamp": 2318558.56598051
+              },
+              "timestamp": 1756956634.5943391
+            },
+            {
+              "scenario": {
+                "name": "Mesh Config - MeshRider-AP-001",
+                "type": "mesh_config",
+                "device": {
+                  "id": "meshrider_001",
+                  "name": "MeshRider-AP-001",
+                  "ip": "10.223.8.241",
+                  "discovered_by": "gpt4",
+                  "confidence": 0.9
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_mesh_settings",
+                    "target": "mesh_settings_page"
+                  },
+                  {
+                    "action": "enable_mesh_mode",
+                    "target": "mesh_toggle"
+                  },
+                  {
+                    "action": "set_mesh_id",
+                    "target": "mesh_id_field",
+                    "value": "MeshRider"
+                  }
+                ],
+                "confidence": 0.88,
+                "validated_by": "Claude",
+                "validation_timestamp": 2318556.861514277,
+                "improved_by": "Copilot",
+                "improvement_timestamp": 2318556.962072923,
+                "retry_config": {
+                  "max_retries": 3,
+                  "retry_delay": 5,
+                  "backoff_factor": 2
+                }
+              },
+              "ui_result": {
+                "scenario": {
+                  "name": "Mesh Config - MeshRider-AP-001",
+                  "type": "mesh_config",
+                  "device": {
+                    "id": "meshrider_001",
+                    "name": "MeshRider-AP-001",
+                    "ip": "10.223.8.241",
+                    "discovered_by": "gpt4",
+                    "confidence": 0.9
+                  },
+                  "steps": [
+                    {
+                      "action": "navigate_to_mesh_settings",
+                      "target": "mesh_settings_page"
+                    },
+                    {
+                      "action": "enable_mesh_mode",
+                      "target": "mesh_toggle"
+                    },
+                    {
+                      "action": "set_mesh_id",
+                      "target": "mesh_id_field",
+                      "value": "MeshRider"
+                    }
+                  ],
+                  "confidence": 0.88,
+                  "validated_by": "Claude",
+                  "validation_timestamp": 2318556.861514277,
+                  "improved_by": "Copilot",
+                  "improvement_timestamp": 2318556.962072923,
+                  "retry_config": {
+                    "max_retries": 3,
+                    "retry_delay": 5,
+                    "backoff_factor": 2
+                  }
+                },
+                "ui_analysis": {
+                  "elements": [
+                    "wifi_settings",
+                    "channel_dropdown",
+                    "apply_button"
+                  ],
+                  "confidence": 0.85
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_mesh_settings",
+                    "status": "unknown",
+                    "error": "Unknown action: navigate_to_mesh_settings"
+                  }
+                ],
+                "status": "failed",
+                "start_time": 1756956634.6949885,
+                "error": "Unknown action: navigate_to_mesh_settings",
+                "end_time": 1756956634.6950743,
+                "duration": 8.58306884765625e-05
+              },
+              "hw_result": {
+                "scenario": {
+                  "name": "Mesh Config - MeshRider-AP-001",
+                  "type": "mesh_config",
+                  "device": {
+                    "id": "meshrider_001",
+                    "name": "MeshRider-AP-001",
+                    "ip": "10.223.8.241",
+                    "discovered_by": "gpt4",
+                    "confidence": 0.9
+                  },
+                  "steps": [
+                    {
+                      "action": "navigate_to_mesh_settings",
+                      "target": "mesh_settings_page"
+                    },
+                    {
+                      "action": "enable_mesh_mode",
+                      "target": "mesh_toggle"
+                    },
+                    {
+                      "action": "set_mesh_id",
+                      "target": "mesh_id_field",
+                      "value": "MeshRider"
+                    }
+                  ],
+                  "confidence": 0.88,
+                  "validated_by": "Claude",
+                  "validation_timestamp": 2318556.861514277,
+                  "improved_by": "Copilot",
+                  "improvement_timestamp": 2318556.962072923,
+                  "retry_config": {
+                    "max_retries": 3,
+                    "retry_delay": 5,
+                    "backoff_factor": 2
+                  }
+                },
+                "commands": [
+                  {
+                    "status": "success",
+                    "tool": "ssh_meshrider_001",
+                    "action": "connect",
+                    "result": "Tool executed successfully"
+                  },
+                  {
+                    "status": "success",
+                    "tool": "ssh_meshrider_001",
+                    "action": "execute",
+                    "result": "Tool executed successfully"
+                  }
+                ],
+                "rf_measurements": {
+                  "signal_strength": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "measure_signal",
+                    "result": "Tool executed successfully"
+                  },
+                  "channel": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "check_channel",
+                    "result": "Tool executed successfully"
+                  },
+                  "connectivity": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "verify_connectivity",
+                    "result": "Tool executed successfully"
+                  },
+                  "throughput": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "analyze_throughput",
+                    "result": "Tool executed successfully"
+                  }
+                },
+                "status": "success",
+                "start_time": 1756956634.6951277,
+                "end_time": 1756956634.695601,
+                "duration": 0.00047326087951660156
+              },
+              "validation": {
+                "passed": false,
+                "confidence": 0.3,
+                "ui_validation": {
+                  "passed": false,
+                  "status": "failed"
+                },
+                "hw_validation": {
+                  "passed": true,
+                  "status": "success"
+                },
+                "reasoning": "UI: FAIL, Hardware: PASS",
+                "timestamp": 2318558.667309765
+              },
+              "timestamp": 1756956634.6956685
+            },
+            {
+              "scenario": {
+                "name": "WiFi Config - MeshRider-STA-001",
+                "type": "wifi_config",
+                "device": {
+                  "id": "meshrider_002",
+                  "name": "MeshRider-STA-001",
+                  "ip": "10.223.8.187",
+                  "discovered_by": "gpt4",
+                  "confidence": 0.9
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_wifi_settings",
+                    "target": "wifi_settings_page"
+                  },
+                  {
+                    "action": "change_channel",
+                    "target": "channel_dropdown",
+                    "value": 6
+                  },
+                  {
+                    "action": "apply_changes",
+                    "target": "apply_button"
+                  }
+                ],
+                "confidence": 0.9,
+                "validated_by": "Claude",
+                "validation_timestamp": 2318556.861515195,
+                "improved_by": "Copilot",
+                "improvement_timestamp": 2318556.96207432,
+                "retry_config": {
+                  "max_retries": 3,
+                  "retry_delay": 5,
+                  "backoff_factor": 2
+                }
+              },
+              "ui_result": {
+                "scenario": {
+                  "name": "WiFi Config - MeshRider-STA-001",
+                  "type": "wifi_config",
+                  "device": {
+                    "id": "meshrider_002",
+                    "name": "MeshRider-STA-001",
+                    "ip": "10.223.8.187",
+                    "discovered_by": "gpt4",
+                    "confidence": 0.9
+                  },
+                  "steps": [
+                    {
+                      "action": "navigate_to_wifi_settings",
+                      "target": "wifi_settings_page"
+                    },
+                    {
+                      "action": "change_channel",
+                      "target": "channel_dropdown",
+                      "value": 6
+                    },
+                    {
+                      "action": "apply_changes",
+                      "target": "apply_button"
+                    }
+                  ],
+                  "confidence": 0.9,
+                  "validated_by": "Claude",
+                  "validation_timestamp": 2318556.861515195,
+                  "improved_by": "Copilot",
+                  "improvement_timestamp": 2318556.96207432,
+                  "retry_config": {
+                    "max_retries": 3,
+                    "retry_delay": 5,
+                    "backoff_factor": 2
+                  }
+                },
+                "ui_analysis": {
+                  "elements": [
+                    "wifi_settings",
+                    "channel_dropdown",
+                    "apply_button"
+                  ],
+                  "confidence": 0.85
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_wifi_settings",
+                    "status": "success",
+                    "url": "/wifi-settings",
+                    "title": "WiFi Settings"
+                  },
+                  {
+                    "action": "change_channel",
+                    "status": "success",
+                    "channel": 6,
+                    "element": "channel_dropdown"
+                  },
+                  {
+                    "action": "apply_changes",
+                    "status": "unknown",
+                    "error": "Unknown action: apply_changes"
+                  }
+                ],
+                "status": "failed",
+                "start_time": 1756956634.7963204,
+                "error": "Unknown action: apply_changes",
+                "end_time": 1756956636.2986069,
+                "duration": 1.502286434173584
+              },
+              "hw_result": {
+                "scenario": {
+                  "name": "WiFi Config - MeshRider-STA-001",
+                  "type": "wifi_config",
+                  "device": {
+                    "id": "meshrider_002",
+                    "name": "MeshRider-STA-001",
+                    "ip": "10.223.8.187",
+                    "discovered_by": "gpt4",
+                    "confidence": 0.9
+                  },
+                  "steps": [
+                    {
+                      "action": "navigate_to_wifi_settings",
+                      "target": "wifi_settings_page"
+                    },
+                    {
+                      "action": "change_channel",
+                      "target": "channel_dropdown",
+                      "value": 6
+                    },
+                    {
+                      "action": "apply_changes",
+                      "target": "apply_button"
+                    }
+                  ],
+                  "confidence": 0.9,
+                  "validated_by": "Claude",
+                  "validation_timestamp": 2318556.861515195,
+                  "improved_by": "Copilot",
+                  "improvement_timestamp": 2318556.96207432,
+                  "retry_config": {
+                    "max_retries": 3,
+                    "retry_delay": 5,
+                    "backoff_factor": 2
+                  }
+                },
+                "commands": [
+                  {
+                    "status": "success",
+                    "tool": "ssh_meshrider_001",
+                    "action": "connect",
+                    "result": "Tool executed successfully"
+                  },
+                  {
+                    "status": "success",
+                    "tool": "ssh_meshrider_001",
+                    "action": "execute",
+                    "result": "Tool executed successfully"
+                  }
+                ],
+                "rf_measurements": {
+                  "signal_strength": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "measure_signal",
+                    "result": "Tool executed successfully"
+                  },
+                  "channel": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "check_channel",
+                    "result": "Tool executed successfully"
+                  },
+                  "connectivity": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "verify_connectivity",
+                    "result": "Tool executed successfully"
+                  },
+                  "throughput": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "analyze_throughput",
+                    "result": "Tool executed successfully"
+                  }
+                },
+                "status": "success",
+                "start_time": 1756956636.2987032,
+                "end_time": 1756956636.299108,
+                "duration": 0.0004048347473144531
+              },
+              "validation": {
+                "passed": false,
+                "confidence": 0.3,
+                "ui_validation": {
+                  "passed": false,
+                  "status": "failed"
+                },
+                "hw_validation": {
+                  "passed": true,
+                  "status": "success"
+                },
+                "reasoning": "UI: FAIL, Hardware: PASS",
+                "timestamp": 2318560.270823983
+              },
+              "timestamp": 1756956636.2991855
+            },
+            {
+              "scenario": {
+                "name": "Mesh Config - MeshRider-STA-001",
+                "type": "mesh_config",
+                "device": {
+                  "id": "meshrider_002",
+                  "name": "MeshRider-STA-001",
+                  "ip": "10.223.8.187",
+                  "discovered_by": "gpt4",
+                  "confidence": 0.9
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_mesh_settings",
+                    "target": "mesh_settings_page"
+                  },
+                  {
+                    "action": "enable_mesh_mode",
+                    "target": "mesh_toggle"
+                  },
+                  {
+                    "action": "set_mesh_id",
+                    "target": "mesh_id_field",
+                    "value": "MeshRider"
+                  }
+                ],
+                "confidence": 0.88,
+                "validated_by": "Claude",
+                "validation_timestamp": 2318556.861516006,
+                "improved_by": "Copilot",
+                "improvement_timestamp": 2318556.96207524,
+                "retry_config": {
+                  "max_retries": 3,
+                  "retry_delay": 5,
+                  "backoff_factor": 2
+                }
+              },
+              "ui_result": {
+                "scenario": {
+                  "name": "Mesh Config - MeshRider-STA-001",
+                  "type": "mesh_config",
+                  "device": {
+                    "id": "meshrider_002",
+                    "name": "MeshRider-STA-001",
+                    "ip": "10.223.8.187",
+                    "discovered_by": "gpt4",
+                    "confidence": 0.9
+                  },
+                  "steps": [
+                    {
+                      "action": "navigate_to_mesh_settings",
+                      "target": "mesh_settings_page"
+                    },
+                    {
+                      "action": "enable_mesh_mode",
+                      "target": "mesh_toggle"
+                    },
+                    {
+                      "action": "set_mesh_id",
+                      "target": "mesh_id_field",
+                      "value": "MeshRider"
+                    }
+                  ],
+                  "confidence": 0.88,
+                  "validated_by": "Claude",
+                  "validation_timestamp": 2318556.861516006,
+                  "improved_by": "Copilot",
+                  "improvement_timestamp": 2318556.96207524,
+                  "retry_config": {
+                    "max_retries": 3,
+                    "retry_delay": 5,
+                    "backoff_factor": 2
+                  }
+                },
+                "ui_analysis": {
+                  "elements": [
+                    "wifi_settings",
+                    "channel_dropdown",
+                    "apply_button"
+                  ],
+                  "confidence": 0.85
+                },
+                "steps": [
+                  {
+                    "action": "navigate_to_mesh_settings",
+                    "status": "unknown",
+                    "error": "Unknown action: navigate_to_mesh_settings"
+                  }
+                ],
+                "status": "failed",
+                "start_time": 1756956636.3999598,
+                "error": "Unknown action: navigate_to_mesh_settings",
+                "end_time": 1756956636.4000742,
+                "duration": 0.00011444091796875
+              },
+              "hw_result": {
+                "scenario": {
+                  "name": "Mesh Config - MeshRider-STA-001",
+                  "type": "mesh_config",
+                  "device": {
+                    "id": "meshrider_002",
+                    "name": "MeshRider-STA-001",
+                    "ip": "10.223.8.187",
+                    "discovered_by": "gpt4",
+                    "confidence": 0.9
+                  },
+                  "steps": [
+                    {
+                      "action": "navigate_to_mesh_settings",
+                      "target": "mesh_settings_page"
+                    },
+                    {
+                      "action": "enable_mesh_mode",
+                      "target": "mesh_toggle"
+                    },
+                    {
+                      "action": "set_mesh_id",
+                      "target": "mesh_id_field",
+                      "value": "MeshRider"
+                    }
+                  ],
+                  "confidence": 0.88,
+                  "validated_by": "Claude",
+                  "validation_timestamp": 2318556.861516006,
+                  "improved_by": "Copilot",
+                  "improvement_timestamp": 2318556.96207524,
+                  "retry_config": {
+                    "max_retries": 3,
+                    "retry_delay": 5,
+                    "backoff_factor": 2
+                  }
+                },
+                "commands": [
+                  {
+                    "status": "success",
+                    "tool": "ssh_meshrider_001",
+                    "action": "connect",
+                    "result": "Tool executed successfully"
+                  },
+                  {
+                    "status": "success",
+                    "tool": "ssh_meshrider_001",
+                    "action": "execute",
+                    "result": "Tool executed successfully"
+                  }
+                ],
+                "rf_measurements": {
+                  "signal_strength": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "measure_signal",
+                    "result": "Tool executed successfully"
+                  },
+                  "channel": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "check_channel",
+                    "result": "Tool executed successfully"
+                  },
+                  "connectivity": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "verify_connectivity",
+                    "result": "Tool executed successfully"
+                  },
+                  "throughput": {
+                    "status": "success",
+                    "tool": "rf_validation",
+                    "action": "analyze_throughput",
+                    "result": "Tool executed successfully"
+                  }
+                },
+                "status": "success",
+                "start_time": 1756956636.4001606,
+                "end_time": 1756956636.400696,
+                "duration": 0.0005354881286621094
+              },
+              "validation": {
+                "passed": false,
+                "confidence": 0.3,
+                "ui_validation": {
+                  "passed": false,
+                  "status": "failed"
+                },
+                "hw_validation": {
+                  "passed": true,
+                  "status": "success"
+                },
+                "reasoning": "UI: FAIL, Hardware: PASS",
+                "timestamp": 2318560.37244019
+              },
+              "timestamp": 1756956636.4008045
+            }
+          ],
+          "scenario_results": []
+        },
+        "ai_insights": {
+          "performance_analysis": [
+            "gpt4: Analysis by GPT-4",
+            "gemini: Analysis by Gemini",
+            "claude: Analysis by Claude",
+            "copilot: Analysis by Copilot"
+          ],
+          "recommendations": [
+            "Monitor performance",
+            "Optimize configuration"
+          ],
+          "risk_assessment": "medium",
+          "confidence": 0.88
+        },
+        "recommendations": [
+          {
+            "type": "critical",
+            "title": "Improve Test Success Rate",
+            "description": "Current success rate is 0.0%. Focus on fixing failing scenarios.",
+            "priority": "high"
+          }
+        ],
+        "predictions": {
+          "next_test_priority": [],
+          "potential_failures": [],
+          "performance_trends": {},
+          "maintenance_schedule": {}
+        },
+        "performance_metrics": {
+          "test_execution_time": 0,
+          "average_scenario_duration": 0,
+          "ai_model_performance": {},
+          "tool_utilization": {},
+          "resource_usage": {}
+        },
+        "risk_assessment": {
+          "overall_risk_level": "high",
+          "critical_issues": [
+            "Very low test success rate"
+          ],
+          "medium_issues": [],
+          "low_issues": [],
+          "mitigation_strategies": [
+            "Immediate investigation of failing scenarios required"
+          ]
+        }
+      }
+    }
+  },
+  "system_validation": {
+    "summary": {
+      "total_tests": 11,
+      "passed_tests": 4,
+      "failed_tests": 7,
+      "error_tests": 0,
+      "success_rate": 0.36363636363636365,
+      "overall_status": "FAIL"
+    },
+    "results": {
+      "timestamp": "2025-09-04T11:30:36.856370",
+      "summary": {
+        "total_tests": 11,
+        "passed_tests": 4,
+        "failed_tests": 7,
+        "error_tests": 0,
+        "success_rate": 0.36363636363636365,
+        "overall_status": "FAIL"
+      },
+      "test_results": [
+        {
+          "test_id": "TEST_00001",
+          "test_name": "Check all interfaces are up - wlan0",
+          "command": "ifconfig wlan0",
+          "expected_result": "exists",
+          "actual_result": "Interface missing or down",
+          "status": "FAIL",
+          "execution_time": 0.008031129837036133,
+          "timestamp": "2025-09-04T11:30:36.813467",
+          "details": {
+            "interface": "wlan0",
+            "exists": false,
+            "up": false,
+            "raw_output": ""
+          }
+        },
+        {
+          "test_id": "TEST_00002",
+          "test_name": "Check all interfaces are up - eth0",
+          "command": "ifconfig eth0",
+          "expected_result": "exists",
+          "actual_result": "Interface missing or down",
+          "status": "FAIL",
+          "execution_time": 0.0034322738647460938,
+          "timestamp": "2025-09-04T11:30:36.817296",
+          "details": {
+            "interface": "eth0",
+            "exists": false,
+            "up": false,
+            "raw_output": ""
+          }
+        },
+        {
+          "test_id": "TEST_00003",
+          "test_name": "Check all interfaces are up - eth1",
+          "command": "ifconfig eth1",
+          "expected_result": "exists",
+          "actual_result": "Interface missing or down",
+          "status": "FAIL",
+          "execution_time": 0.002566099166870117,
+          "timestamp": "2025-09-04T11:30:36.820107",
+          "details": {
+            "interface": "eth1",
+            "exists": false,
+            "up": false,
+            "raw_output": ""
+          }
+        },
+        {
+          "test_id": "TEST_00004",
+          "test_name": "Check default programs are running",
+          "command": "ps | grep -E '(ath9k_watchdog|ath9k_tpcd)'",
+          "expected_result": "running",
+          "actual_result": "Found 0/2 processes: []",
+          "status": "FAIL",
+          "execution_time": 0.0024864673614501953,
+          "timestamp": "2025-09-04T11:30:36.822785",
+          "details": {
+            "processes": [
+              "ath9k_watchdog",
+              "ath9k_tpcd"
+            ],
+            "found": [],
+            "all_running": false,
+            "raw_output": ""
+          }
+        },
+        {
+          "test_id": "TEST_00005",
+          "test_name": "Check programs installed - socat",
+          "command": "ls /usr/bin/socat",
+          "expected_result": "exists",
+          "actual_result": "Program exists",
+          "status": "PASS",
+          "execution_time": 0.002947092056274414,
+          "timestamp": "2025-09-04T11:30:36.825914",
+          "details": {
+            "program": "socat",
+            "exists": true,
+            "raw_output": "/usr/bin/socat\n"
+          }
+        },
+        {
+          "test_id": "TEST_00006",
+          "test_name": "Check programs installed - iperf3",
+          "command": "ls /usr/bin/iperf3",
+          "expected_result": "exists",
+          "actual_result": "Program exists",
+          "status": "PASS",
+          "execution_time": 0.003290891647338867,
+          "timestamp": "2025-09-04T11:30:36.829446",
+          "details": {
+            "program": "iperf3",
+            "exists": true,
+            "raw_output": "/usr/bin/iperf3\n"
+          }
+        },
+        {
+          "test_id": "TEST_00007",
+          "test_name": "Check programs installed - dl-prism-ctrl",
+          "command": "ls /usr/bin/dl-prism-ctrl",
+          "expected_result": "exists",
+          "actual_result": "Program not found",
+          "status": "FAIL",
+          "execution_time": 0.003531217575073242,
+          "timestamp": "2025-09-04T11:30:36.833208",
+          "details": {
+            "program": "dl-prism-ctrl",
+            "exists": false,
+            "raw_output": ""
+          }
+        },
+        {
+          "test_id": "TEST_00008",
+          "test_name": "Check programs installed - sr-ctrl-usb",
+          "command": "ls /usr/bin/sr-ctrl-usb",
+          "expected_result": "exists",
+          "actual_result": "Program not found",
+          "status": "FAIL",
+          "execution_time": 0.006216526031494141,
+          "timestamp": "2025-09-04T11:30:36.839745",
+          "details": {
+            "program": "sr-ctrl-usb",
+            "exists": false,
+            "raw_output": ""
+          }
+        },
+        {
+          "test_id": "TEST_00009",
+          "test_name": "Check programs installed - sysutils",
+          "command": "ls /usr/bin/sysutils",
+          "expected_result": "exists",
+          "actual_result": "Program not found",
+          "status": "FAIL",
+          "execution_time": 0.004866600036621094,
+          "timestamp": "2025-09-04T11:30:36.844972",
+          "details": {
+            "program": "sysutils",
+            "exists": false,
+            "raw_output": ""
+          }
+        },
+        {
+          "test_id": "TEST_00010",
+          "test_name": "Check typical CPU% and Memory usage - top",
+          "command": "top -bn1 | head -20",
+          "expected_result": "no program > 10%, Load average: No more than 1 at idle state",
+          "actual_result": "Load average: 0.00, 0.00, 0.00, CPU usage: OK",
+          "status": "PASS",
+          "execution_time": 0.0041656494140625,
+          "timestamp": "2025-09-04T11:30:36.849455",
+          "details": {
+            "resource": "cpu_memory",
+            "raw_output": ""
+          }
+        },
+        {
+          "test_id": "TEST_00011",
+          "test_name": "Check typical CPU% and Memory usage - free",
+          "command": "free -m",
+          "expected_result": "used < 32000",
+          "actual_result": "Used memory: 13516MB, Status: OK",
+          "status": "PASS",
+          "execution_time": 0.00640869140625,
+          "timestamp": "2025-09-04T11:30:36.856130",
+          "details": {
+            "resource": "memory",
+            "raw_output": "              total        used        free      shared  buff/cache   available\nMem:          64040       13516       14862        2622       35661       47216\nSwap:             0           0           0\n"
+          }
+        }
+      ]
+    }
+  },
+  "ai_insights": {
+    "performance_analysis": [
+      "gpt4: Analysis by GPT-4",
+      "gemini: Analysis by Gemini",
+      "claude: Analysis by Claude",
+      "copilot: Analysis by Copilot"
+    ],
+    "recommendations": [
+      "Monitor performance",
+      "Optimize configuration"
+    ],
+    "risk_assessment": "medium",
+    "confidence": 0.88
+  },
+  "recommendations": [
+    "System validation tests show issues that need attention",
+    "Check network interface configuration",
+    "Install missing system programs",
+    "Address 7 failed system validation tests"
+  ]
+}

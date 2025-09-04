@@ -1,0 +1,98 @@
+version: '3.8'
+
+services:
+  meshrider-testing:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: meshrider-automation-testing
+    ports:
+      - "5000:5000"  # Web dashboard
+      - "8080:8080"  # Jenkins (if running Jenkins in container)
+    volumes:
+      - ./test_results:/app/test_results
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+      - ./config:/app/config
+    environment:
+      - PYTHONPATH=/app
+      - TEST_ENVIRONMENT=docker
+      - LOG_LEVEL=INFO
+    networks:
+      - meshrider-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import requests; requests.get('http://localhost:5000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  jenkins:
+    image: jenkins/jenkins:lts
+    container_name: meshrider-jenkins
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./jenkins-config.xml:/var/jenkins_home/jobs/meshrider-automation/config.xml
+    environment:
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=false
+    networks:
+      - meshrider-network
+    restart: unless-stopped
+    depends_on:
+      - meshrider-testing
+
+  nginx:
+    image: nginx:alpine
+    container_name: meshrider-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./ssl:/etc/nginx/ssl
+    networks:
+      - meshrider-network
+    restart: unless-stopped
+    depends_on:
+      - meshrider-testing
+      - jenkins
+
+  redis:
+    image: redis:alpine
+    container_name: meshrider-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - meshrider-network
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:13
+    container_name: meshrider-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=meshrider_testing
+      - POSTGRES_USER=meshrider
+      - POSTGRES_PASSWORD=meshrider123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - meshrider-network
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
+  redis_data:
+  postgres_data:
+
+networks:
+  meshrider-network:
+    driver: bridge

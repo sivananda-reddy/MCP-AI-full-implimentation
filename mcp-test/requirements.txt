@@ -1,0 +1,62 @@
+# MeshRider Automation Testing - Python Dependencies
+# Core Framework Dependencies
+flask>=2.0.0
+selenium>=4.0.0
+asyncio-mqtt>=0.11.0
+pytest>=6.0.0
+pytest-html>=3.0.0
+pytest-xdist>=2.0.0
+
+# AI/ML Dependencies
+openai>=1.0.0
+anthropic>=0.3.0
+google-generativeai>=0.3.0
+
+# Network and System Dependencies
+nmap>=0.0.1
+psutil>=5.8.0
+requests>=2.25.0
+paramiko>=2.7.0
+
+# Data Processing
+pandas>=1.3.0
+numpy>=1.21.0
+matplotlib>=3.4.0
+seaborn>=0.11.0
+
+# Web and UI Testing
+playwright>=1.20.0
+beautifulsoup4>=4.9.0
+lxml>=4.6.0
+
+# Database
+sqlite3
+sqlalchemy>=1.4.0
+
+# Configuration and Logging
+pyyaml>=5.4.0
+python-dotenv>=0.19.0
+colorlog>=6.6.0
+
+# Development and Testing
+flake8>=3.9.0
+bandit>=1.7.0
+black>=21.0.0
+pytest-cov>=2.12.0
+
+# Docker and Containerization
+docker>=5.0.0
+
+# Reporting and Documentation
+jinja2>=3.0.0
+markdown>=3.3.0
+reportlab>=3.6.0
+
+# Hardware Control (if needed)
+pyserial>=3.5.0
+pyusb>=1.2.0
+
+# Additional Utilities
+click>=8.0.0
+tqdm>=4.62.0
+schedule>=1.1.0

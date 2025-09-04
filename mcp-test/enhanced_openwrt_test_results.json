@@ -1,0 +1,459 @@
+{
+  "total_tests": 8,
+  "successful_tests": 8,
+  "failed_tests": 0,
+  "success_rate": 1.0,
+  "execution_time": 10.268708229064941,
+  "device_ip": "10.223.8.241",
+  "timestamp": "2025-09-04T13:29:05.629412",
+  "results": {
+    "Available Commands": {
+      "test_name": "Available Commands",
+      "commands": {
+        "uname -a": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: uname -a: not found\n",
+          "returncode": 127
+        },
+        "cat /etc/openwrt_release": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: cat /etc/openwrt_release: not found\n",
+          "returncode": 127
+        },
+        "iwconfig": {
+          "success": true,
+          "stdout": "mld-wifi0  IEEE 802.11  Mode:Master  \n          RTS thr:off   Fragment thr:off\n          Power Management:off\n          \nmld0      IEEE 802.11  Mode:Master  \n          RTS thr:off   Fragment thr:off\n          Power Management:off\n          \nath1.sta1  IEEE 802.11  Mode:Secondary  Tx-Power=-64 dBm   \n          RTS thr:off   Fragment thr:off\n          Power Management:off\n          \nath0      IEEE 802.11beg  ESSID:\"DoodleLabs_WDS_AP\"  \n          Mode:Master  Frequency:2.412 GHz  Access Point: C4:4B:D1:70:08:F0   \n          Bit Rate:344.2 Mb/s   Tx-Power:27 dBm   \n          RTS thr:off   Fragment thr:off\n          Encryption key:46C9-C573-23F0-55D5-CD60-FA85-6436-D899   Security mode:restricted\n          Power Management:off\n          Link Quality=0/94  Signal level=-92 dBm  Noise level=-92 dBm (BDF averaged NF value in dBm)\n          Rx invalid nwid:23568  Rx invalid crypt:0  Rx invalid frag:0\n          Tx excessive retries:0  Invalid misc:0   Missed beacon:0\n\nath1      IEEE 802.11bea  ESSID:\"DoodleLabs_WDS_AP\"  \n          Mode:Master  Frequency:5.5 GHz  Access Point: C4:4B:D1:70:08:F1   \n          Bit Rate:2.8824 Gb/s   Tx-Power:23 dBm   \n          RTS thr:off   Fragment thr:off\n          Encryption key:A318-3949-9218-4306-15CC-3517-7DEC-D2C1   Security mode:restricted\n          Power Management:off\n          Link Quality=0/94  Signal level=-96 dBm  Noise level=-96 dBm (BDF averaged NF value in dBm)\n          Rx invalid nwid:13869  Rx invalid crypt:0  Rx invalid frag:0\n          Tx excessive retries:0  Invalid misc:0   Missed beacon:0\n\n",
+          "stderr": "ip6gre0   no wireless extensions.\n\neth0      no wireless extensions.\n\neth1      no wireless extensions.\n\nerspan0   no wireless extensions.\n\nbr-lan    no wireless extensions.\n\ngre0      no wireless extensions.\n\ngretap0   no wireless extensions.\n\nsoc0      no wireless extensions.\n\nwifi1     no wireless extensions.\n\nsit0      no wireless extensions.\n\nmiireg    no wireless extensions.\n\nbond0     no wireless extensions.\n\nlo        no wireless extensions.\n\nteql0     no wireless extensions.\n\nip6tnl0   no wireless extensions.\n\nwifi0     no wireless extensions.\n\n",
+          "returncode": 0
+        },
+        "iw dev": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: iw dev: not found\n",
+          "returncode": 127
+        },
+        "wlanconfig": {
+          "success": false,
+          "stdout": "",
+          "stderr": "usage: wlanconfig athX create wlandev wifiX\n                  wlanmode [sta|adhoc|ap|monitor|wrap|p2pgo|p2pcli|p2pdev|specialvap|mesh|smart_monitor|lp_iot_mode]\n                  [wlanaddr <mac_addr>] [mataddr <mac_addr>] [bssid|-bssid] [vapid <0-15>] [nosbeacon] [ppe_vp <0-3>]\nusage: wlanconfig athX destroy\nusage: wlanconfig athX nawds mode (0-4)\nusage: wlanconfig athX nawds defcaps CAPS [PP]\nusage: wlanconfig athX nawds override (0-1)\nusage: wlanconfig athX nawds add-repeater MAC (0-1) [PP]\nusage: wlanconfig athX nawds del-repeater MAC\nusage: wlanconfig athX nawds list\nusage: wlanconfig athX mlnawds <mld_mac> mode (0-2)\nusage: wlanconfig athX mlnawds add-repeater <self_link_mac> <peer_nawds_mld_mac> <peer_nawds_link_mac> <CAPS> <PP> <link_id>\nusage: wlanconfig athX mlnawds del-repeater <peer_nawds_mld_mac>\nusage: wlanconfig athX mlnawds <mld_mac> override (0-1)\nusage: wlanconfig athX mlnawds list\nusage: wlanconfig athX mlnawds start <peer_nawds_mld_mac>\nusage: wlanconfig athX hmwds add-addr wds_ni_macaddr wds_macaddr\nusage: wlanconfig athX hmwds reset-addr macaddr\nusage: wlanconfig athX hmwds reset-table\nusage: wlanconfig athX hmwds read-addr wds_ni_macaddr\nusage: wlanconfig athX hmwds dump-wdstable\nusage: wlanconfig athX hmwds read-table\nusage: wlanconfig athX hmwds rem-addr <mac_addr>\nusage: wlanconfig athX ald sta-enable <sta_mac_addr> <0/1>\nusage: wlanconfig athX hmmc add ip mask\nusage: wlanconfig athX hmmc del ip mask\nusage: wlanconfig athX hmmc dump\nusage: wlanconfig athX deny_list add ip mask\nusage: wlanconfig athX deny_list del ip mask\nusage: wlanconfig athX deny_list dump\nusage: wlanconfig athX hmmc_v6 add ip prefix\nusage: wlanconfig athX hmmc_v6 del ip prefix\nusage: wlanconfig athX hmmc_v6 dump\nusage: wlanconfig athX deny_list_v6 add ip prefix\nusage: wlanconfig athX deny_list_v6 del ip prefix\nusage: wlanconfig athX deny_list_v6 dump\nusage: wlanconfig athX wnm setbssmax <idle period in seconds> [<idle option>]\nusage: wlanconfig athX wnm getbssmax\nusage: wlanconfig athX wnm tfsreq <filename>\nusage: wlanconfig athX wnm deltfs\nusage: wlanconfig athX wnm timintvl <Interval> \nusage: wlanconfig athX wnm gettimparams\nusage: wlanconfig athX wnm timrate <highrateEnable> <lowRateEnable> \nusage: wlanconfig athX wnm bssterm <delay in TBTT> [<duration in minutes>]\nusage: wlanconfig athX addssid ssidname per_value(0--100)\nusage: wlanconfig athX addsta  macaddr(example:112233445566) per_value(0--100)\nusage: wlanconfig athX delssid ssidname\nusage: wlanconfig athX delsta  macaddr\nusage: wlanconfig athX showatftable [show_per_peer_table<1>]\nusage: wlanconfig athX showairtime\nusage: wlanconfig athX flushatftable\nusage: wlanconfig athX addatfgroup groupname ssid\nusage: wlanconfig athX configatfgroup groupname value (0 - 100)\nusage: wlanconfig athX atfgroupsched <groupname> <group_scheduling_policy> \n       group_scheduling_policy : 0 - Fair, 1 - Strict, 2 - Fair with UB\nusage: wlanconfig athX delatfgroup groupname\nusage: wlanconfig athX showatfgroup\nusage: wlanconfig athX addtputsta macaddr tput airtime(opt)\nusage: wlanconfig athX deltputsta macaddr\nusage: wlanconfig athX showtputtbl\nusage: wlanconfig athX atfstat\nusage: wlanconfig athX atfaddac <ssid/groupname> <ac_name>:<val> <ac_name>:<val> <ac_name>:<val> <ac_name>:<val>\n       ac_name: BE,BK,VI,VO\n       val: 0 - 100\nusage: wlanconfig athX atfdelac <ssid/groupname> <ac_name> <ac_name> <ac_name> <ac_name>\n       ac_name: BE,BK,VI,VO\nusage: wlanconfig athX showatfsubgroup\nusage: wlanconfig athX showatfstats\nusage: wlanconfig athX showatfacstats\nusage: wlanconfig athX vendorie add len <oui+pcap_data in bytes> oui <eg:xxxxxx> pcap_data <eg:xxxxxxxx> ftype_map <eg:xx>\nusage: wlanconfig athX vendorie update len <oui+pcap_data in bytes> oui <eg:xxxxxx> pcap_data <eg:xxxxxxxx> ftype_map <eg:xx>\nusage: wlanconfig athX vendorie remove len <oui+pcap_data in bytes> oui <eg:xxxxxx> pcap_data <eg:xx>\nusage: wlanconfig athX vendorie list \nusage: wlanconfig athX vendorie list len <oui in bytes> oui <eg:xxxxxx>\nusage: wlanconfig athX addie ftype <frame type> len < data len> data <data>\n       ftype: 0/2/4('0'-Beacon,'2'-Probe Resp,'4'-Assoc Resp)\n       len: Data length(IE length + 2)\n       data: Data(in hex) \nusage: wlanconfig athX nac add/del bssid <ad1 eg: xx:xx:xx:xx:xx:xx> <ad2> <ad3> ... <ad8>\nusage: wlanconfig athX nac add/del client <ad1 eg: xx:xx:xx:xx:xx:xx> <ad2> <ad3> <ad4> <ad5>  <ad6> <ad7>  <ad8> ... <ad24>\nusage: wlanconfig athX nac list bssid/client \nusage: wlanconfig athX rssi_nac add bssid (eg: xx:xx:xx:xx:xx:xx)  client (eg: xx:xx:xx:xx:xx:xx)  channel (1 -- 255)\nusage: wlanconfig athX rssi_nac del bssid (eg: xx:xx:xx:xx:xx:xx)  client (eg: xx:xx:xx:xx:xx:xx) \nusage: wlanconfig athX rssi_nac show_rssi \nusage: wlanconfig athX peer_isolation add <addr eg: xx:xx:xx:xx:xx:xx>\nusage: wlanconfig athX peer_isolation del <addr eg: xx:xx:xx:xx:xx:xx>\nusage: wlanconfig athX peer_isolation list\nusage: wlanconfig athX peer_isolation flush\n                  wlanmode [sta|adhoc|ap|monitor|wrap|p2pgo|p2pcli|p2pdev|specialvap|mesh|smart_monitor|lp_iot_mode]\n                  [wlanaddr <mac_addr>] [mataddr <mac_addr>] [bssid|-bssid] [vapid <0-15>] [nosbeacon]\nwlanconfig athX cfr start <peer MAC> <bw> <periodicity> <capture type>\nwlanconfig athX cfr stop <peer MAC> \nwlanconfig athX cfr list\nwlanconfig athx cfr m_ta_ra_filter <enable/disable>\nwlanconfig athx cfr m_directed_ndpa_ndp <enable/disable>\nwlanconfig athx cfr m_ndpa_ndp_all <enable/disable>\nwlanconfig athx cfr disable_all\nwlanconfig athx cfr ta_ra_addr <group_id> <ta> <ta_mask> <ra> <ra_mask>\nwlanconfig athx cfr bw_nss <group_id> <bw> <nss>\nwlanconfig athx cfr subtype <group_id> <mgmt> <ctrl> <data>\nwlanconfig athx cfr en_cfg <bitmask>\nwlanconfig athx cfr reset_cfg <bitmask>\nwlanconfig athx cfr capture_dur <value>\nwlanconfig athx cfr capture_intval <value>\nwlanconfig athx cfr ul_mu_user_mask <mask_lower_32> <mask_upper_32>\nwlanconfig athx cfr freeze_tlv_delay_cnt <freeze_tlv_delay_cnt_en> <threshold>\nwlanconfig athx cfr commit\nwlanconfig athx cfr rcc_config_details\nwlanconfig athx cfr rcc_debug_counters\nwlanconfig athx cfr clr_dbg_counters\nwlanconfig athx cfr rcc_dump_lut\nwlanconfig athx cfr capture_count <16 bit count_value>\nwlanconfig athx cfr capture_intervalmode_sel <value 0:duration mode 1:count mode>\nwlanconfig wifix service_class create <service_id> <app_name> <min_thruput_rate> <max_thruput_rate> <burst_size> <service_interval> <delay_bound> <msdu_ttl> <priority> <tid> <msdu_rate_loss> <ul_burst_size> <ul_service_interval> <dl_disabled_mode> <ul_disabled_mode> <ul_min_tput> <ul_max_latency>\n wlanconfig wifix service_class disable <service_id>\n wlanconfig wifix service_class view\n wlanconfig wifix sawf_telemetry <mv_avg_pkt> <mv_avg_window> <sla_num_pkt> <sla_time_sec>\nwlanconfig wifiX rx_flow_tag_op <opcode: 0-Add, 1-Del, 2-Dump> <ipversion 0-IPv4, 1-IPv6> <src ip> <dest ip> <src port> <dst port> <protocol: 0-TCP 1-UDP> <16-bit tag> <drop_flow: 0-keep 1-drop> <ring_id: <0-4>> [<dest mac> <service class> <tid>]\nwlanconfig athx rtt lcr <Country code string> <civic info>\nwlanconfig athx rtt lci <latitude> <longitude> <altitude> <latitude_unc> <longitude_unc> <altitude_unc> <motion_pattern> <floor> <height_above_floor> <height_unc>\nwlanconfig athx rtt ftmrr <STA MAC_addr> <random_interval> <num_elements> [<BSSID> <BSSID info> <channel number> <center_ch1> <center_ch2> <chwidth> <opclass> <phytype>] [...]\nusage: wlanconfig athx mu_snif <mode> <max_user> <aid0> <aid1> <aid2> <aid3>\n       mode: dis,match,wildcard\n       max_user: 1 - 4 (max mu user to sniff)\nwlanconfig athX t2lm_test_cmd request assoc_frm <1/0> peer_mld_mac <peer MLD macaddr> dir <direction> default_mapping <default mapping> link_mapping_size <size> num_tids <num_tids> <TID0> <TID0_link_map> <TID1> <TID1_link_map> [dir <direction> ...]\nwlanconfig athX t2lm_test_cmd response assoc_frm <1/0> peer_mld_mac <peer MLD macaddr> status <status> unsolicited_t2lm_resp <unsolicited T2LM response> [dir <direction> default_mapping <default mapping> link_mapping_size <size> num_tids <num_tids> <TID0> <TID0_link_map> <TID1> <TID1_link_map> [dir <direction> ...]\nwlanconfig athX t2lm_test_cmd teardown peer_mld_mac <peer MLD macaddr>\nwlanconfig athX link_map_config_test_cmd ieee_link_map <ieee_link_map_values> map_switch_time <map_switch_time> expected_dur <expected_dur> link_mapping_size <size>\nwlanconfig wifiX link_map_config_test_cmd ieee_link_map <ieee_link_map_values> map_switch_time <map_switch_time> expected_dur <expected_dur> link_mapping_size <size>\nwlanconfig athx create_pasn_peer peer_mac_addr <value> peer_type <value> is_ltf_key_required <value>\nwlanconfig athx set_ranging_context ctx_action <val> src_addr <val> peer_mac_addr <val> ctx_tk <val> ctx_cipher <val>\nwlanconfig athx set_ranging_context ctx_action <val> src_addr <val> peer_mac_addr <val> ctx_tk <val> ctx_cipher <val> ctx_ltf_keyseed <val>\nwlanconfig athx send_pasn_auth_status src_addr <value> peer_mac_addr <value> status <value>\nwlanconfig athx delete_pasn_peer peer_mac_addr <value> control_flag <value>\nwlanconfig wifiX tdma_test_cmd sched_type <value> is_last_schedule <value> sched_id <value> bssid <macaddr> start_time_tsf_low <value> start_time_tsf_high <value> num_busy_slots <value> busy_slot_dur_ms <value> busy_slot_intvl_ms <value> edca_params_valid <value> aifsn <val0> <val1> <val2> <val3> cwmin <val0> <val1> <val2> <val3> cwmax <val0> <val1> <val2> <val3>\nwlanconfig wifiX wifi_radar capture_start <tx_chain_mask> <rx_chain_mask> <num_ltf_tx> <num_skip_ltf_rx> <num_ltf_accumulation> <bw> <capture_interval_ms>\nwlanconfig wifiX wifi_radar capture_stop\nwlanconfig wifiX wifi_radar rx_cal <tx_chain_mask> <rx_chain_mask> <num_ltf_tx> <num_skip_ltf_rx> <num_ltf_accumulation> <bw>\nwlanconfig wifiX wifi_radar tx_cal\nwlanconfig wifiX wifi_radar get_rx_cal_status\n",
+          "returncode": 255
+        },
+        "uci show wireless": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: uci show wireless: not found\n",
+          "returncode": 127
+        },
+        "uci show network": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: uci show network: not found\n",
+          "returncode": 127
+        },
+        "ubus list": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: ubus list: not found\n",
+          "returncode": 127
+        },
+        "ubus call system board": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: ubus call system board: not found\n",
+          "returncode": 127
+        },
+        "ubus call system info": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: ubus call system info: not found\n",
+          "returncode": 127
+        },
+        "cat /proc/loadavg": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: cat /proc/loadavg: not found\n",
+          "returncode": 127
+        },
+        "cat /proc/meminfo": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: cat /proc/meminfo: not found\n",
+          "returncode": 127
+        },
+        "df -h": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: df -h: not found\n",
+          "returncode": 127
+        },
+        "ps aux": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: ps aux: not found\n",
+          "returncode": 127
+        },
+        "uptime": {
+          "success": true,
+          "stdout": " 04:39:25 up 7 days,  2:04,  load average: 0.54, 0.25, 0.42\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        "ip route show": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: ip route show: not found\n",
+          "returncode": 127
+        },
+        "brctl show": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: brctl show: not found\n",
+          "returncode": 127
+        },
+        "ls -la /usr/bin/linkstate.uc": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: ls -la /usr/bin/linkstate.uc: not found\n",
+          "returncode": 127
+        },
+        "ls -la /usr/bin/sta_stats.uc": {
+          "success": false,
+          "stdout": "",
+          "stderr": "ash: ls -la /usr/bin/sta_stats.uc: not found\n",
+          "returncode": 127
+        }
+      },
+      "timestamp": "2025-09-04T13:28:56.657496"
+    },
+    "Wireless Status": {
+      "test_name": "Wireless Status",
+      "iwconfig": {
+        "success": true,
+        "stdout": "mld-wifi0  IEEE 802.11  Mode:Master  \n          RTS thr:off   Fragment thr:off\n          Power Management:off\n          \nmld0      IEEE 802.11  Mode:Master  \n          RTS thr:off   Fragment thr:off\n          Power Management:off\n          \nath1.sta1  IEEE 802.11  Mode:Secondary  Tx-Power=-64 dBm   \n          RTS thr:off   Fragment thr:off\n          Power Management:off\n          \nath0      IEEE 802.11beg  ESSID:\"DoodleLabs_WDS_AP\"  \n          Mode:Master  Frequency:2.412 GHz  Access Point: C4:4B:D1:70:08:F0   \n          Bit Rate:344.2 Mb/s   Tx-Power:27 dBm   \n          RTS thr:off   Fragment thr:off\n          Encryption key:46C9-C573-23F0-55D5-CD60-FA85-6436-D899   Security mode:restricted\n          Power Management:off\n          Link Quality=0/94  Signal level=-92 dBm  Noise level=-92 dBm (BDF averaged NF value in dBm)\n          Rx invalid nwid:23568  Rx invalid crypt:0  Rx invalid frag:0\n          Tx excessive retries:0  Invalid misc:0   Missed beacon:0\n\nath1      IEEE 802.11bea  ESSID:\"DoodleLabs_WDS_AP\"  \n          Mode:Master  Frequency:5.5 GHz  Access Point: C4:4B:D1:70:08:F1   \n          Bit Rate:2.8824 Gb/s   Tx-Power:23 dBm   \n          RTS thr:off   Fragment thr:off\n          Encryption key:A318-3949-9218-4306-15CC-3517-7DEC-D2C1   Security mode:restricted\n          Power Management:off\n          Link Quality=0/94  Signal level=-96 dBm  Noise level=-96 dBm (BDF averaged NF value in dBm)\n          Rx invalid nwid:13869  Rx invalid crypt:0  Rx invalid frag:0\n          Tx excessive retries:0  Invalid misc:0   Missed beacon:0\n\n",
+        "stderr": "ip6gre0   no wireless extensions.\n\neth0      no wireless extensions.\n\neth1      no wireless extensions.\n\nerspan0   no wireless extensions.\n\nbr-lan    no wireless extensions.\n\ngre0      no wireless extensions.\n\ngretap0   no wireless extensions.\n\nsoc0      no wireless extensions.\n\nwifi1     no wireless extensions.\n\nsit0      no wireless extensions.\n\nmiireg    no wireless extensions.\n\nbond0     no wireless extensions.\n\nlo        no wireless extensions.\n\nteql0     no wireless extensions.\n\nip6tnl0   no wireless extensions.\n\nwifi0     no wireless extensions.\n\n",
+        "returncode": 0
+      },
+      "wlanconfig_ath0": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "wlanconfig_ath1": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "uci_wireless": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "ifconfig": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "timestamp": "2025-09-04T13:28:55.452262"
+    },
+    "Network Status": {
+      "test_name": "Network Status",
+      "uci_network": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: uci show network: not found\n",
+        "returncode": 127
+      },
+      "interface_status": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ubus call network.interface dump: not found\n",
+        "returncode": 127
+      },
+      "routing_table": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "bridge_status": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "ip_addresses": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "timestamp": "2025-09-04T13:28:55.511461"
+    },
+    "System Status": {
+      "test_name": "System Status",
+      "system_info": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ubus call system info: not found\n",
+        "returncode": 127
+      },
+      "board_info": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ubus call system board: not found\n",
+        "returncode": 127
+      },
+      "release_info": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: cat /etc/openwrt_release: not found\n",
+        "returncode": 127
+      },
+      "cpu_load": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: cat /proc/loadavg: not found\n",
+        "returncode": 127
+      },
+      "memory_info": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: cat /proc/meminfo | head -10: not found\n",
+        "returncode": 127
+      },
+      "uptime": {
+        "success": true,
+        "stdout": " 04:39:24 up 7 days,  2:04,  load average: 0.54, 0.25, 0.42\n",
+        "stderr": "",
+        "returncode": 0
+      },
+      "timestamp": "2025-09-04T13:28:56.385514"
+    },
+    "MeshRider Scripts": {
+      "test_name": "MeshRider Scripts",
+      "linkstate_exists": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ls -la /usr/bin/linkstate.uc: not found\n",
+        "returncode": 127
+      },
+      "sta_stats_exists": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ls -la /usr/bin/sta_stats.uc: not found\n",
+        "returncode": 127
+      },
+      "linkstate_executable": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: test -x /usr/bin/linkstate.uc && echo Executable || echo Not: not found\n",
+        "returncode": 127
+      },
+      "sta_stats_executable": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: test -x /usr/bin/sta_stats.uc && echo Executable || echo Not: not found\n",
+        "returncode": 127
+      },
+      "linkstate_test": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: /usr/bin/linkstate.uc --help 2>&1 || /usr/bin/linkstate.uc 2>&1 | head -5: not found\n",
+        "returncode": 127
+      },
+      "sta_stats_test": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: /usr/bin/sta_stats.uc --help 2>&1 || /usr/bin/sta_stats.uc 2>&1 | head -5: not found\n",
+        "returncode": 127
+      },
+      "output_files": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ls -la /tmp/linkstate_*.json /tmp/station_list.json 2>/dev/null || echo No: not found\n",
+        "returncode": 127
+      },
+      "daemon_status": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: syntax error: unexpected word (expecting \")\")\n",
+        "returncode": 2
+      },
+      "timestamp": "2025-09-04T13:28:55.890474"
+    },
+    "Wireless Performance": {
+      "test_name": "Wireless Performance",
+      "signal_strength_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "signal_strength_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "bitrate_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "bitrate_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "tx_power_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "tx_power_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: iwconfig ath1 | grep Tx-Power: not found\n",
+        "returncode": 127
+      },
+      "stations_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: wlanconfig ath0 list | grep -v ADDR | grep -v ^: not found\n",
+        "returncode": 127
+      },
+      "stations_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: wlanconfig ath1 list | grep -v ADDR | grep -v ^: not found\n",
+        "returncode": 127
+      },
+      "frequency_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: iwconfig ath0 | grep Frequency: not found\n",
+        "returncode": 127
+      },
+      "frequency_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: iwconfig ath1 | grep Frequency: not found\n",
+        "returncode": 127
+      },
+      "timestamp": "2025-09-04T13:28:55.929530"
+    },
+    "UBUS Services": {
+      "test_name": "UBUS Services",
+      "all_services": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "network_services": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "system_services": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "wireless_services": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ubus list | grep wireless: not found\n",
+        "returncode": 127
+      },
+      "system_board_call": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ubus call system board: not found\n",
+        "returncode": 127
+      },
+      "system_info_call": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ubus call system info: not found\n",
+        "returncode": 127
+      },
+      "network_interfaces_call": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ubus call network.interface dump: not found\n",
+        "returncode": 127
+      },
+      "timestamp": "2025-09-04T13:28:55.857777"
+    },
+    "Security Configuration": {
+      "test_name": "Security Configuration",
+      "encryption_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "encryption_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "ssid_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "ssid_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "Connection timed out during banner exchange\r\n",
+        "returncode": 255
+      },
+      "wds_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: uci get wireless.@wifi-iface[0].wds: not found\n",
+        "returncode": 127
+      },
+      "wds_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: uci get wireless.@wifi-iface[1].wds: not found\n",
+        "returncode": 127
+      },
+      "mld_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: uci get wireless.@wifi-iface[0].mld: not found\n",
+        "returncode": 127
+      },
+      "mld_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: uci get wireless.@wifi-iface[1].mld: not found\n",
+        "returncode": 127
+      },
+      "firewall_status": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: iptables -L | head -10: not found\n",
+        "returncode": 127
+      },
+      "timestamp": "2025-09-04T13:29:05.629294"
+    }
+  }
+}

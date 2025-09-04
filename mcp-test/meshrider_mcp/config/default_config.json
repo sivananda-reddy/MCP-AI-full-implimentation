@@ -1,0 +1,46 @@
+{
+    "mode": "multi_ai_consensus",
+    "ai_models": ["gpt4", "gemini", "claude", "copilot"],
+    "mcp_tools": [
+        "playwright",
+        "puppeteer", 
+        "selenium",
+        "ssh_meshrider_001",
+        "ssh_meshrider_002",
+        "rf_validation"
+    ],
+    "validation_threshold": 0.8,
+    "max_retries": 3,
+    "timeout": 300,
+    "output_file": "meshrider_test_results.json",
+    "logging": {
+        "level": "INFO",
+        "file": "meshrider_mcp.log"
+    },
+    "devices": {
+        "meshrider_001": {
+            "ip": "10.223.8.241",
+            "username": "admin",
+            "type": "access_point"
+        },
+        "meshrider_002": {
+            "ip": "192.168.1.101", 
+            "username": "admin",
+            "type": "station"
+        }
+    },
+    "test_scenarios": {
+        "wifi_config": {
+            "enabled": true,
+            "priority": "high"
+        },
+        "mesh_config": {
+            "enabled": true,
+            "priority": "high"
+        },
+        "rf_validation": {
+            "enabled": true,
+            "priority": "medium"
+        }
+    }
+}

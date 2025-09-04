@@ -1,0 +1,36 @@
+{
+  "TestPlatform": "11n Mesh Rider",
+  "meshRider1": {
+    "ipaddress": "10.223.232.141",
+    "port": 22,
+    "sshuser": "root",
+    "sshpassword": "",
+    "jrpcuser": "user",
+    "jrpcpassword": "DoodleSmartRadio"
+  },
+  "meshRider1testif": {
+    "ipaddress": "10.223.232.150"
+  },
+  "meshRider2": {
+    "ipaddress": "10.223.229.181",
+    "port": 22,
+    "sshuser": "root",
+    "sshpassword": "",
+    "jrpcuser": "user",
+    "jrpcpassword": "DoodleSmartRadio"
+  },
+  "meshRider2testif": {
+    "ipaddress": "10.223.229.190"
+  },
+  "hostIP": {
+    "ipaddress": "172.18.0.9"
+  },
+  "mqttPeer": {
+    "ipaddress": "172.18.0.12"
+  },
+  "mongodb": {
+    "ipaddress": "172.18.0.12",
+    "db": "test_results",
+    "collection": "ddl_11n"
+  }
+}

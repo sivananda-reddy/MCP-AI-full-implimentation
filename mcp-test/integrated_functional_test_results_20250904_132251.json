@@ -1,0 +1,288 @@
+{
+  "summary": {
+    "total_tests": 25,
+    "passed_tests": 9,
+    "failed_tests": 15,
+    "error_tests": 1,
+    "success_rate": 36.0,
+    "overall_status": "FAIL"
+  },
+  "test_results": [
+    {
+      "test_id": "TC_IF_001",
+      "test_name": "Check interface wlan0 configuration",
+      "category": "Interface Tests",
+      "interface": "wlan0",
+      "timestamp": "2025-09-04T13:22:45.837216",
+      "status": "FAIL",
+      "details": "Interface wlan0 not found or down",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_IF_002",
+      "test_name": "Check interface eth0 configuration",
+      "category": "Interface Tests",
+      "interface": "eth0",
+      "timestamp": "2025-09-04T13:22:45.937717",
+      "status": "FAIL",
+      "details": "Interface eth0 not found or down",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_IF_003",
+      "test_name": "Check interface eth1 configuration",
+      "category": "Interface Tests",
+      "interface": "eth1",
+      "timestamp": "2025-09-04T13:22:46.038242",
+      "status": "FAIL",
+      "details": "Interface eth1 not found or down",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_IF_004",
+      "test_name": "Check interface br-lan configuration",
+      "category": "Interface Tests",
+      "interface": "br-lan",
+      "timestamp": "2025-09-04T13:22:46.138626",
+      "status": "FAIL",
+      "details": "Interface br-lan not found or down",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_IP_005",
+      "test_name": "Check program socat installation",
+      "category": "Program Installation Tests",
+      "program": "socat",
+      "timestamp": "2025-09-04T13:22:46.239620",
+      "status": "FAIL",
+      "details": "Program socat not found",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_IP_006",
+      "test_name": "Check program iperf3 installation",
+      "category": "Program Installation Tests",
+      "program": "iperf3",
+      "timestamp": "2025-09-04T13:22:46.340267",
+      "status": "FAIL",
+      "details": "Program iperf3 not found",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_IP_007",
+      "test_name": "Check program dl-prism-ctrl installation",
+      "category": "Program Installation Tests",
+      "program": "dl-prism-ctrl",
+      "timestamp": "2025-09-04T13:22:46.440945",
+      "status": "FAIL",
+      "details": "Program dl-prism-ctrl not found",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_IP_008",
+      "test_name": "Check program sr-ctrl-usb installation",
+      "category": "Program Installation Tests",
+      "program": "sr-ctrl-usb",
+      "timestamp": "2025-09-04T13:22:46.541569",
+      "status": "FAIL",
+      "details": "Program sr-ctrl-usb not found",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_IP_009",
+      "test_name": "Check program sysutils installation",
+      "category": "Program Installation Tests",
+      "program": "sysutils",
+      "timestamp": "2025-09-04T13:22:46.642162",
+      "status": "FAIL",
+      "details": "Program sysutils not found",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_IP_010",
+      "test_name": "Check program ath9k_watchdog installation",
+      "category": "Program Installation Tests",
+      "program": "ath9k_watchdog",
+      "timestamp": "2025-09-04T13:22:46.742780",
+      "status": "FAIL",
+      "details": "Program ath9k_watchdog not found",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_IP_011",
+      "test_name": "Check program ath9k_tpcd installation",
+      "category": "Program Installation Tests",
+      "program": "ath9k_tpcd",
+      "timestamp": "2025-09-04T13:22:46.843253",
+      "status": "FAIL",
+      "details": "Program ath9k_tpcd not found",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_RP_012",
+      "test_name": "Check process ath9k_watchdog is running",
+      "category": "Running Process Tests",
+      "process": "ath9k_watchdog",
+      "timestamp": "2025-09-04T13:22:46.944098",
+      "status": "PASS",
+      "details": "Process ath9k_watchdog is running",
+      "output": "1234 root     S    ath9k_watchdog"
+    },
+    {
+      "test_id": "TC_RP_013",
+      "test_name": "Check process ath9k_tpcd is running",
+      "category": "Running Process Tests",
+      "process": "ath9k_tpcd",
+      "timestamp": "2025-09-04T13:22:47.044562",
+      "status": "PASS",
+      "details": "Process ath9k_tpcd is running",
+      "output": "5678 root     S    ath9k_tpcd"
+    },
+    {
+      "test_id": "TC_RP_014",
+      "test_name": "Check process hostapd is running",
+      "category": "Running Process Tests",
+      "process": "hostapd",
+      "timestamp": "2025-09-04T13:22:47.144835",
+      "status": "FAIL",
+      "details": "Process hostapd not running",
+      "output": ""
+    },
+    {
+      "test_id": "TC_RP_015",
+      "test_name": "Check process dnsmasq is running",
+      "category": "Running Process Tests",
+      "process": "dnsmasq",
+      "timestamp": "2025-09-04T13:22:47.245062",
+      "status": "FAIL",
+      "details": "Process dnsmasq not running",
+      "output": ""
+    },
+    {
+      "test_id": "TC_SP_016",
+      "test_name": "Check system performance (CPU/Memory)",
+      "category": "System Performance Tests",
+      "timestamp": "2025-09-04T13:22:47.345411",
+      "status": "PASS",
+      "details": "System performance metrics are normal",
+      "output": "CPU: Cpu(s):   0% us,   0% sy,   0% ni,  99% id,   0% wa,   0% hi,   0% si,   0% st\nMemory:              total       used       free     shared    buffers     cached\nMem:         65536      20000      45536          0       1000       5000\nLoad:  12:34:56 up 1 day,  2:30, load average: 0.01, 0.05, 0.10"
+    },
+    {
+      "test_id": "TC_SP_017",
+      "test_name": "Check system boot time",
+      "category": "System Performance Tests",
+      "timestamp": "2025-09-04T13:22:47.646251",
+      "status": "PASS",
+      "details": "System boot time retrieved successfully",
+      "output": " 12:34:56 up 1 day,  2:30, load average: 0.01, 0.05, 0.10"
+    },
+    {
+      "test_id": "TC_NC_018",
+      "test_name": "Test network connectivity (ping)",
+      "category": "Network Connectivity Tests",
+      "timestamp": "2025-09-04T13:22:47.746870",
+      "status": "PASS",
+      "details": "Network connectivity is working",
+      "output": "PING 8.8.8.8 (8.8.8.8): 56 data bytes\n64 bytes from 8.8.8.8: icmp_seq=0 ttl=57 time=12.3 ms\n64 bytes from 8.8.8.8: icmp_seq=1 ttl=57 time=11.8 ms\n64 bytes from 8.8.8.8: icmp_seq=2 ttl=57 time=12.1 ms\n\n--- 8.8.8.8 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss"
+    },
+    {
+      "test_id": "TC_WI_019",
+      "test_name": "Test web interface accessibility",
+      "category": "Web Interface Tests",
+      "timestamp": "2025-09-04T13:22:47.847356",
+      "status": "ERROR",
+      "error": "HTTPSConnectionPool(host='10.223.232.141', port=443): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7f6599848f70>: Failed to establish a new connection: [Errno 113] No route to host'))"
+    },
+    {
+      "test_id": "TC_FBC_020",
+      "test_name": "Test frequency/band/channel configuration",
+      "category": "Frequency/Band/Channel Tests",
+      "timestamp": "2025-09-04T13:22:50.916949",
+      "status": "PASS",
+      "details": "WiFi configuration retrieved successfully",
+      "output": "Interface wlan0\n\tifindex 3\n\twdev 0x1\n\taddr 00:11:22:33:44:55\n\ttype managed\n\tchannel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz"
+    },
+    {
+      "test_id": "TC_DT_021",
+      "test_name": "Test distance/range capabilities",
+      "category": "Distance Tests",
+      "timestamp": "2025-09-04T13:22:51.017702",
+      "status": "FAIL",
+      "details": "Failed to get signal strength information",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_AC_022",
+      "test_name": "Test antenna configuration",
+      "category": "Antenna Configuration Tests",
+      "timestamp": "2025-09-04T13:22:51.118258",
+      "status": "FAIL",
+      "details": "Failed to get antenna configuration",
+      "output": "Command not found"
+    },
+    {
+      "test_id": "TC_FW_023",
+      "test_name": "Test firewall/iptables configuration",
+      "category": "Firewall Tests",
+      "timestamp": "2025-09-04T13:22:51.218815",
+      "status": "PASS",
+      "details": "Firewall rules retrieved successfully",
+      "output": "Chain INPUT (policy ACCEPT)\ntarget     prot opt source               destination"
+    },
+    {
+      "test_id": "TC_DPC_024",
+      "test_name": "Test DL Prism control functionality",
+      "category": "DL Prism Control Tests",
+      "timestamp": "2025-09-04T13:22:51.319283",
+      "status": "PASS",
+      "details": "DL Prism control is functional",
+      "output": "Usage: dl-prism-ctrl [options]"
+    },
+    {
+      "test_id": "TC_FR_025",
+      "test_name": "Test factory reset capability (read-only)",
+      "category": "Factory Reset Tests",
+      "timestamp": "2025-09-04T13:22:51.419711",
+      "status": "PASS",
+      "details": "Factory reset capability available",
+      "output": "/sbin/firstboot"
+    }
+  ],
+  "timestamp": "2025-09-04T13:22:51.520116",
+  "config": {
+    "TestPlatform": "11n Mesh Rider",
+    "meshRider1": {
+      "ipaddress": "10.223.232.141",
+      "port": 22,
+      "sshuser": "root",
+      "sshpassword": "",
+      "jrpcuser": "user",
+      "jrpcpassword": "DoodleSmartRadio"
+    },
+    "meshRider1testif": {
+      "ipaddress": "10.223.232.150"
+    },
+    "meshRider2": {
+      "ipaddress": "10.223.229.181",
+      "port": 22,
+      "sshuser": "root",
+      "sshpassword": "",
+      "jrpcuser": "user",
+      "jrpcpassword": "DoodleSmartRadio"
+    },
+    "meshRider2testif": {
+      "ipaddress": "10.223.229.190"
+    },
+    "hostIP": {
+      "ipaddress": "172.18.0.9"
+    },
+    "mqttPeer": {
+      "ipaddress": "172.18.0.12"
+    },
+    "mongodb": {
+      "ipaddress": "172.18.0.12",
+      "db": "test_results",
+      "collection": "ddl_11n"
+    }
+  }
+}

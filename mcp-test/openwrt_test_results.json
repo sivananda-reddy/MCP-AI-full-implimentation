@@ -1,0 +1,301 @@
+{
+  "total_tests": 8,
+  "successful_tests": 8,
+  "failed_tests": 0,
+  "success_rate": 1.0,
+  "execution_time": 0.7524149417877197,
+  "device_ip": "10.223.8.241",
+  "timestamp": "2025-08-29T14:18:15.288079",
+  "results": {
+    "System Information": {
+      "test_name": "System Information",
+      "uname": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: uname -a: not found\n",
+        "returncode": 127
+      },
+      "release_info": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "board_info": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ubus call system board: not found\n",
+        "returncode": 127
+      },
+      "system_info": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ubus call system info: not found\n",
+        "returncode": 127
+      },
+      "timestamp": "2025-08-29T14:18:14.713365"
+    },
+    "Wireless Interfaces": {
+      "test_name": "Wireless Interfaces",
+      "iwconfig": {
+        "success": true,
+        "stdout": "mld-wifi0  IEEE 802.11  Mode:Master  \n          RTS thr:off   Fragment thr:off\n          Power Management:off\n          \nmld0      IEEE 802.11  Mode:Master  \n          RTS thr:off   Fragment thr:off\n          Power Management:off\n          \nath1.sta1  IEEE 802.11  Mode:Secondary  Tx-Power=-64 dBm   \n          RTS thr:off   Fragment thr:off\n          Power Management:off\n          \nath0      IEEE 802.11beg  ESSID:\"DoodleLabs_WDS_AP\"  \n          Mode:Master  Frequency:2.412 GHz  Access Point: C4:4B:D1:70:08:F0   \n          Bit Rate:344.2 Mb/s   Tx-Power:27 dBm   \n          RTS thr:off   Fragment thr:off\n          Encryption key:B85F-822E-BC60-DF3A-973C-B10E-CA92-5C5D   Security mode:restricted\n          Power Management:off\n          Link Quality=0/94  Signal level=-92 dBm  Noise level=-92 dBm (BDF averaged NF value in dBm)\n          Rx invalid nwid:4275  Rx invalid crypt:0  Rx invalid frag:0\n          Tx excessive retries:0  Invalid misc:0   Missed beacon:0\n\nath1      IEEE 802.11bea  ESSID:\"DoodleLabs_WDS_AP\"  \n          Mode:Master  Frequency:5.5 GHz  Access Point: C4:4B:D1:70:08:F1   \n          Bit Rate:2.8824 Gb/s   Tx-Power:23 dBm   \n          RTS thr:off   Fragment thr:off\n          Encryption key:E759-FF93-3A7F-0CDE-069A-31D4-328A-25E4   Security mode:restricted\n          Power Management:off\n          Link Quality=0/94  Signal level=-96 dBm  Noise level=-96 dBm (BDF averaged NF value in dBm)\n          Rx invalid nwid:3814  Rx invalid crypt:0  Rx invalid frag:0\n          Tx excessive retries:0  Invalid misc:0   Missed beacon:0\n\n",
+        "stderr": "ip6gre0   no wireless extensions.\n\neth0      no wireless extensions.\n\neth1      no wireless extensions.\n\nerspan0   no wireless extensions.\n\nbr-lan    no wireless extensions.\n\ngre0      no wireless extensions.\n\ngretap0   no wireless extensions.\n\nsoc0      no wireless extensions.\n\nwifi1     no wireless extensions.\n\nsit0      no wireless extensions.\n\nmiireg    no wireless extensions.\n\nbond0     no wireless extensions.\n\nlo        no wireless extensions.\n\nteql0     no wireless extensions.\n\nip6tnl0   no wireless extensions.\n\nwifi0     no wireless extensions.\n\n",
+        "returncode": 0
+      },
+      "iw_dev": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: iw dev: not found\n",
+        "returncode": 127
+      },
+      "uci_wireless": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: uci show wireless: not found\n",
+        "returncode": 127
+      },
+      "wlanconfig_ath0": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: wlanconfig ath0 list: not found\n",
+        "returncode": 127
+      },
+      "wlanconfig_ath1": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: wlanconfig ath1 list: not found\n",
+        "returncode": 127
+      },
+      "timestamp": "2025-08-29T14:18:15.287947"
+    },
+    "Network Configuration": {
+      "test_name": "Network Configuration",
+      "uci_network": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: uci show network: not found\n",
+        "returncode": 127
+      },
+      "interface_status": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "routing_table": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ip route show: not found\n",
+        "returncode": 127
+      },
+      "bridge_status": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "timestamp": "2025-08-29T14:18:14.665623"
+    },
+    "Wireless Performance": {
+      "test_name": "Wireless Performance",
+      "signal_strength_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: syntax error: unexpected word (expecting \")\")\n",
+        "returncode": 2
+      },
+      "signal_strength_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "channel_info_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "channel_info_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "tx_power_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "tx_power_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: iw dev ath1 info | grep txpower: not found\n",
+        "returncode": 127
+      },
+      "connected_stations_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: wlanconfig ath0 list | grep -v ADDR: not found\n",
+        "returncode": 127
+      },
+      "connected_stations_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: wlanconfig ath1 list | grep -v ADDR: not found\n",
+        "returncode": 127
+      },
+      "timestamp": "2025-08-29T14:18:14.828711"
+    },
+    "System Resources": {
+      "test_name": "System Resources",
+      "cpu_load": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: cat /proc/loadavg: not found\n",
+        "returncode": 127
+      },
+      "memory_info": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "disk_usage": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "process_count": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "uptime": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "timestamp": "2025-08-29T14:18:14.633693"
+    },
+    "Wireless Security": {
+      "test_name": "Wireless Security",
+      "encryption_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "encryption_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "ssid_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "ssid_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "wds_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "wds_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: uci get wireless.@wifi-iface[1].wds: not found\n",
+        "returncode": 127
+      },
+      "mld_2g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: uci get wireless.@wifi-iface[0].mld: not found\n",
+        "returncode": 127
+      },
+      "mld_5g": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: uci get wireless.@wifi-iface[1].mld: not found\n",
+        "returncode": 127
+      },
+      "timestamp": "2025-08-29T14:18:14.980076"
+    },
+    "UBUS Services": {
+      "test_name": "UBUS Services",
+      "all_services": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "network_services": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "system_services": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "wireless_services": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "timestamp": "2025-08-29T14:18:14.580905"
+    },
+    "MeshRider-Specific": {
+      "test_name": "MeshRider-Specific",
+      "linkstate_script": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: read: Connection reset by peer\r\n",
+        "returncode": 255
+      },
+      "sta_stats_script": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "linkstate_daemon": {
+        "success": false,
+        "stdout": "",
+        "stderr": "kex_exchange_identification: Connection closed by remote host\r\n",
+        "returncode": 255
+      },
+      "output_files": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ls -la /tmp/linkstate_*.json /tmp/station_list.json 2>/dev/null || echo No: not found\n",
+        "returncode": 127
+      },
+      "ubus_events": {
+        "success": false,
+        "stdout": "",
+        "stderr": "ash: ubus listen network.interface 2>&1 | head -5 & sleep 2; kill %1 2>/dev/null || true: not found\n",
+        "returncode": 127
+      },
+      "timestamp": "2025-08-29T14:18:14.709337"
+    }
+  }
+}
